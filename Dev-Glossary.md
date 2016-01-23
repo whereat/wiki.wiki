@@ -39,6 +39,26 @@ ________________
 * [Activator Template for Reactive Mapping](http://www.typesafe.com/activator/template/reactive-maps)
 _______________________
 
+# React Native Client (Android/iOS)
+
+## React Native
+* [FB Guide](https://facebook.github.io/react-native/)
+
+## Redux 
+* [Docs](http://rackt.org/redux/)
+* [Example projects](http://rackt.org/redux/docs/introduction/Examples.html)
+* [Ecosystem](http://rackt.org/redux/docs/introduction/Ecosystem.html)
+* [AMAZING Talk by Redux author Dan Abramov](https://www.youtube.com/watch?v=xsSnOQynTHs)
+* [Egghead.io video tutorial series by Dan Abramov](https://egghead.io/series/getting-started-with-redux)
+
+## Redux souped up
+* [redux-immmutable](https://github.com/gajus/redux-immutable)
+* [Full-stack tutorial w/ Immutable.js](http://teropa.info/blog/2015/09/10/full-stack-redux-tutorial.html)
+* [React and Redux with TypeScript](http://jaysoo.ca/2015/09/26/typed-react-and-)
+
+_______________________
+
+
 # Android Client (Java)
 
 ## Android Reference
