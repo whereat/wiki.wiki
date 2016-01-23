@@ -68,7 +68,8 @@ _______________________
 * [Quickie blog on using Lambdas in Android code](http://zserge.com/blog/android-lambda.html)
 * [(Overly?) Exhaustive Tooling Guide](https://hakanyamanyar.wordpress.com/2014/07/08/using-java-8-lambda-expressions-in-android-developer-tools/)
 
-## Testing* [Robolectric Site](http://robolectric.org/)
+## Testing
+* [Robolectric Site](http://robolectric.org/)
   * [Tooling Setup for Robolectric](https://www.bignerdranch.com/blog/triumph-android-studio-1-2-sneaks-in-full-testing-support/)
   * [Vogella Robolectric Tutorial]()
   * [Example Tests](https://github.com/upsight/playhaven-robolectric/tree/master/src/test/java/com/xtremelabs/robolectric)
