@@ -25,7 +25,7 @@ ________________
 
 * For Help / Examples
   * [Akka User Mailing List](https://groups.google.com/forum/#!forum/akka-user)
-  * [Websockets Server with akka-http](http://blog.scalac.io/2015/07/30/websockets-server-with-akka-http.html)([Source](https://github.com/ScalaConsultants/websocket-akka-http/tree/master))
+  * [Websockets Server with akka-http](http://blog.scalac.io/2015/07/30/websockets-server-with-akka-http.html) ([Source code](https://github.com/ScalaConsultants/websocket-akka-http/tree/master))
 
 ## Slick 3.0 (FRM SQL library)
 
