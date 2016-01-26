@@ -65,6 +65,7 @@ _______________________
 * [Ecosystem](http://rackt.org/redux/docs/introduction/Ecosystem.html)
 * [AMAZING Talk by Redux author Dan Abramov](https://www.youtube.com/watch?v=xsSnOQynTHs)
 * [Egghead.io video tutorial series by Dan Abramov](https://egghead.io/series/getting-started-with-redux)
+* [A ton of example Redux projects](https://github.com/xgrommx/awesome-redux/tree/master/examples)
 
 ## Redux souped up
 * [redux-immmutable](https://github.com/gajus/redux-immutable)
