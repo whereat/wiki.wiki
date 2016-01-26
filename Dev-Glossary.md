@@ -89,6 +89,34 @@ _______________________
 * [FB Guide](https://facebook.github.io/react-native/)
 * [Marty Native repo (NOTE: We are moving away from Marty, probably to Redux)](https://github.com/martyjs/marty-native)
 
+# Javascript
+
+## ES6
+
+* [ES6 Features Overview](https://github.com/lukehoban/es6features)
+* [ES6 In Depth Blog Series](http://ponyfoo.com/articles/tagged/es6-in-depth)
+
+## Promises
+
+* [HTML5Rocks Tutorial - GREAT](http://www.html5rocks.com/en/tutorials/es6/promises/)
+* [Promise.js Site -- Okay](https://www.promisejs.org/)
+  * see esp. [section on generators](https://www.promisejs.org/generators)
+  * and Alan's leveraging of them in [pogo](https://gist.github.com/happy4crazy/9b9e37007f06e8a23c2a)
+
+## Testing
+* [mocha.js](http://mochajs.org/) (testing framwork)
+* [sinon.js](http://sinonjs.org/) (mocking library)
+* [chai](http://chaijs.com/) (assertion library)
+  * [chai-as-promised](http://chaijs.com/plugins/chai-as-promised) (async assertions)
+  * [sinon-chai](http://chaijs.com/plugins/sinon-chai) (mocking assertions)
+* [marty-test-examples](https://github.com/martyjs/marty-test-examples)
+* [react-test-tree](https://github.com/QubitProducts/react-test-tree)
+
+## Chrome Extensions
+* [Marty Developer Tools](https://chrome.google.com/webstore/detail/marty-developer-tools/fifcikknnbggajppebgolpkaambnkpae?hl=en)
+* [React Developer Tools](https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi?hl=en)
+* [Spoof CORS](https://chrome.google.com/webstore/detail/allow-control-allow-origi/nlfbmbojpeacfghkpbjhddihlkkiljbi?hl=en)
+
 _______________________
 
 
@@ -146,37 +174,6 @@ _______________________
 
 * MockWebServer
   * [MockWebserver Docs](https://github.com/square/okhttp/tree/master/mockwebserver)
-
-_________________________
-
-# Javascript
-
-
-## ES6
-
-* [ES6 Features Overview](https://github.com/lukehoban/es6features)
-* [ES6 In Depth Blog Series](http://ponyfoo.com/articles/tagged/es6-in-depth)
-
-## Promises
-
-* [HTML5Rocks Tutorial - GREAT](http://www.html5rocks.com/en/tutorials/es6/promises/)
-* [Promise.js Site -- Okay](https://www.promisejs.org/)
-  * see esp. [section on generators](https://www.promisejs.org/generators)
-  * and Alan's leveraging of them in [pogo](https://gist.github.com/happy4crazy/9b9e37007f06e8a23c2a)
-
-## Testing
-* [mocha.js](http://mochajs.org/) (testing framwork)
-* [sinon.js](http://sinonjs.org/) (mocking library)
-* [chai](http://chaijs.com/) (assertion library)
-  * [chai-as-promised](http://chaijs.com/plugins/chai-as-promised) (async assertions)
-  * [sinon-chai](http://chaijs.com/plugins/sinon-chai) (mocking assertions)
-* [marty-test-examples](https://github.com/martyjs/marty-test-examples)
-* [react-test-tree](https://github.com/QubitProducts/react-test-tree)
-
-## Chrome Extensions
-* [Marty Developer Tools](https://chrome.google.com/webstore/detail/marty-developer-tools/fifcikknnbggajppebgolpkaambnkpae?hl=en)
-* [React Developer Tools](https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi?hl=en)
-* [Spoof CORS](https://chrome.google.com/webstore/detail/allow-control-allow-origi/nlfbmbojpeacfghkpbjhddihlkkiljbi?hl=en)
 
 ___________________________
 
