@@ -33,10 +33,21 @@ ________________
 
 ## Scala Reference
 
+
+### Lang
+* [Scala for the Impatient](https://owncloud.whereat.io/index.php/s/26Cu6kUcCrG7b9J)
 * [Programming In Scala, Odersky](http://www.cs.ucsb.edu/~benh/162_S15/scala/Programming-in-Scala.pdf)
-* [FP In Scala, Chiusano](http://scanlibs.com/functional-programming-in-scala/)
+* [Functional Programming In Scala, Chiusano](http://scanlibs.com/functional-programming-in-scala/)
+
+### Asynchrony
+* [Futures and Promises - Official Docs](http://docs.scala-lang.org/overviews/core/futures.html)
+* [Futures and Promises - Neophyte's Guide](http://danielwestheide.com/blog/2013/01/09/the-neophytes-guide-to-scala-part-8-welcome-to-the-future.html)
+
+### Examples
 * [Typesafe Activator Templates](https://www.typesafe.com/activator/templates)
 * [Activator Template for Reactive Mapping](http://www.typesafe.com/activator/template/reactive-maps)
+
+
 _______________________
 
 # React Native Client (Android/iOS)
