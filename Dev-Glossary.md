@@ -25,6 +25,7 @@ ________________
 
 * For Help / Examples
   * [Akka User Mailing List](https://groups.google.com/forum/#!forum/akka-user)
+  * [Introduction to akka](https://ivanyu.me/blog/2015/01/27/introduction-to-akka/)
   * [Websockets Server with akka-http](http://blog.scalac.io/2015/07/30/websockets-server-with-akka-http.html) ([Source code](https://github.com/ScalaConsultants/websocket-akka-http/tree/master))
 
 ## Slick 3.0 (FRM SQL library)
@@ -39,6 +40,8 @@ ________________
 * [Scala for the Impatient](https://owncloud.whereat.io/index.php/s/26Cu6kUcCrG7b9J)
 * [Programming In Scala, Odersky](http://www.cs.ucsb.edu/~benh/162_S15/scala/Programming-in-Scala.pdf)
 * [Functional Programming In Scala, Chiusano](http://scanlibs.com/functional-programming-in-scala/)
+* [Alvin Alexander's Blog](http://alvinalexander.com/scala)
+* [Functional Programming Principles in Scala](https://www.coursera.org/course/progfun)
 
 ### Asynchrony
 * [Futures and Promises - Official Docs](http://docs.scala-lang.org/overviews/core/futures.html)
