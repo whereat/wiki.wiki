@@ -54,28 +54,45 @@ ________________
 
 _______________________
 
-# React Native Client (Android/iOS)
+# Client
 
-## React Native
-* [FB Guide](https://facebook.github.io/react-native/)
+## React (Web/Android/iOS)
+* [Getting Started Tutorial](http://facebook.github.io/react/docs/tutorial.html)
+* [Thinking in React](https://facebook.github.io/react/docs/thinking-in-react.html)
 
-## Redux 
+## Marty.js (Flux implementation NOTE: We are moving away from this to Redux)
+
+* [Marty Getting Started Guide](http://martyjs.org/guides/getting-started/)
+* [Marty API Docs](http://martyjs.org/api/top-level-api/)
+
+## Redux (state management)
 * [Docs](http://rackt.org/redux/)
 * [Example projects](http://rackt.org/redux/docs/introduction/Examples.html)
 * [Ecosystem](http://rackt.org/redux/docs/introduction/Ecosystem.html)
 * [AMAZING Talk by Redux author Dan Abramov](https://www.youtube.com/watch?v=xsSnOQynTHs)
 * [Egghead.io video tutorial series by Dan Abramov](https://egghead.io/series/getting-started-with-redux)
 * [A ton of example Redux projects](https://github.com/xgrommx/awesome-redux/tree/master/examples)
+* ["Those Who Forget the Past..."](https://speakerdeck.com/jmorrell/jsconf-uy-flux-those-who-forget-the-past-dot-dot-dot-1) Talk on Flux (related predecessor to Redux) as an alternative to MVC
 
 ## Redux souped up
 * [redux-immmutable](https://github.com/gajus/redux-immutable)
 * [Full-stack tutorial w/ Immutable.js](http://teropa.info/blog/2015/09/10/full-stack-redux-tutorial.html)
 * [React and Redux with TypeScript](http://jaysoo.ca/2015/09/26/typed-react-and-)
 
+## Webpack (web client build tool NOTE: We might use this for Android and iOS too)
+
+* [Webpack Docs](https://webpack.github.io/docs/)
+* [Webpack cookbook](https://christianalfoni.github.io/react-webpack-cookbook/)
+* [SurviveJS -- Book on React with Webpack](https://survivejs.com/)
+
+## React Native (Just for Android/iOS)
+* [FB Guide](https://facebook.github.io/react-native/)
+* [Marty Native repo (NOTE: We are moving away from Marty, probably to Redux)](https://github.com/martyjs/marty-native)
+
 _______________________
 
 
-# Android Client (Java)
+# Android Native Client (Java)
 
 ## Android Reference
 * [Vogella Tutorials](http://www.vogella.com/tutorials/android.html)
@@ -132,32 +149,8 @@ _______________________
 
 _________________________
 
-# Web Client (Javascript)
+# Javascript
 
-## React
-
-* [Getting Started Tutorial](http://facebook.github.io/react/docs/tutorial.html)
-* [Thinking in React](https://facebook.github.io/react/docs/thinking-in-react.html)
-
-## Flux (state mgmt framework for React)
-
-* ["Those Who Forget the Past..." Talk](https://speakerdeck.com/jmorrell/jsconf-uy-flux-those-who-forget-the-past-dot-dot-dot-1)
-
-## Marty.js (Flux implementation)
-
-* [Marty Getting Started Guide](http://martyjs.org/guides/getting-started/)
-* [Marty API Docs](http://martyjs.org/api/top-level-api/)
-
-## Redux (Flux implementation we might move to)
-
-* [Redeux project page](http://rackt.github.io/redux/)
-* [Dan Abramov talk on Redux](https://www.youtube.com/watch?v=xsSnOQynTHs)
-
-## Webpack (build tool)
-
-* [Webpack Docs](https://webpack.github.io/docs/)
-* [Webpack cookbook](https://christianalfoni.github.io/react-webpack-cookbook/)
-* [SurviveJS -- Book on React with Webpack](https://survivejs.com/)
 
 ## ES6
 
@@ -230,8 +223,3 @@ ___________________________
 * [Code Climate](https://codeclimate.com/)
 * [Coveralls](https://coveralls.zendesk.com/hc/en-us)
 * [Coveralls Gradle Plugin](https://github.com/kt3k/coveralls-gradle-plugin)
-
-# IOS Client (React Native)
-
-* [FB's React Native Page](https://facebook.github.io/react-native/)
-* [Marty Native repo](https://github.com/martyjs/marty-native)
