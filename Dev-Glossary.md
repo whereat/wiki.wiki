@@ -2,7 +2,17 @@
 
 This is a document intended to help familiarize programmers just joining the where@ project familiarize themselves with the technologies used in the application's several components. It is composed as a collection of links grouped by application component and framework/library/paradigm. We hope to maintain this as a living document.
 
+# Table of Contents
+* [Server](#server)
+* [Client](#client)
+* [Android](#android)
+* [Security](#security)
+* [Continuous Integration](#ci)
+
 ________________
+
+
+<a name="server">
 
 # Server (Scala)
 
@@ -36,7 +46,6 @@ ________________
 
 ## Scala Reference
 
-
 ### Lang
 * [Scala for the Impatient](https://owncloud.whereat.io/index.php/s/26Cu6kUcCrG7b9J)
 * [Programming In Scala, Odersky](http://www.cs.ucsb.edu/~benh/162_S15/scala/Programming-in-Scala.pdf)
@@ -52,8 +61,17 @@ ________________
 * [Typesafe Activator Templates](https://www.typesafe.com/activator/templates)
 * [Activator Template for Reactive Mapping](http://www.typesafe.com/activator/template/reactive-maps)
 
+## Functional Reactive Programming (FRP)
+
+### ReactiveX
+
+* [The Reactive Manifesto](http://www.reactivemanifesto.org/)
+* [Typesafe Webinar on Reactive Streams](https://www.typesafe.com/blog/reactive-streams-webinar)
+* [ReactiveX Initiative](http://reactivex.io/)
 
 _______________________
+
+<a name="client">
 
 # Client
 
@@ -120,6 +138,7 @@ _______________________
 
 _______________________
 
+<a name="android">
 
 # Android Native Client (Java)
 
@@ -178,6 +197,8 @@ _______________________
 
 ___________________________
 
+<a name="security">
+
 # Security
 
 ## General
@@ -202,18 +223,37 @@ ___________________________
 ## Hosting
 * [Koumbit](https://www.koumbit.org/en/services/vps)
 
-
 ___________________________
 
-# FRP
-
-# Websockets
-
-* [MDN guide](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Writing_WebSocket_servers)
-
-___________________________
+<a name="ci">
 
 # Continuous Integration
+
+## Docker
+
+* [Docs](https://docs.docker.com/)
+
+## CI Server
+
+### Go CD
+
+* [Docs](https://www.go.cd/documentation/user/current/index.html)
+* [API](https://api.go.cd/current/)
+
+### Using Go with Docker
+
+#### Blog Posts
+
+* [Ken Mugrage, Thoughtworks, 2014](https://www.go.cd/2014/05/18/manage-agents-with-docker.html)
+* [Johannes Petzold, Pivotal, 2014](https://blog.pivotal.io/blog/pivotal-cloud-foundry/products/using-docker-for-ci-pipelines)
+* [Alex Voitau, 2015](http://engineering.tispr.com/blog/2015/08/19/running-docker-in-gocd-agent-that-runs-in-docker/)
+
+#### Containers
+
+* [gocd-server](https://hub.docker.com/r/gocd/gocd-server/)
+* [gocd-agent](https://hub.docker.com/r/gocd/gocd-agent/)
+
+## Roads not Taken
 
 * [Travis](http://docs.travis-ci.com/user/getting-started/)
 * [Encryption w/ Travis](http://docs.travis-ci.com/user/encryption-keys/)
