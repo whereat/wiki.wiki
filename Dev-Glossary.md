@@ -8,7 +8,7 @@ This is a document intended to help familiarize programmers just joining the whe
 * [Android](#android)
 * [Security](#security)
 * [Continuous Integration](#ci)
-
+* [Functional Programming](#fb)
 ________________
 
 
@@ -261,3 +261,27 @@ ___________________________
 * [Code Climate](https://codeclimate.com/)
 * [Coveralls](https://coveralls.zendesk.com/hc/en-us)
 * [Coveralls Gradle Plugin](https://github.com/kt3k/coveralls-gradle-plugin)
+
+____________________________
+
+<a name="#fp">
+
+# Functional Programming
+
+## Why It Matters
+
+* [Dan Abramov Talk on FP in Redux]()
+* [David Nolan on the Case for Immutability]()
+
+## How to Start Learning It
+
+* [Mary Rose Cook: A Practical Introduction to Functional Programming](http://maryrosecook.com/blog/post/a-practical-introduction-to-functional-programming)
+* [Nodeschool.io: Functional Javascript Workshop](https://github.com/timoxley/functional-javascript-workshop)
+* [Matthias Fellesein: Little Schemer](https://7chan.org/pr/src/The_Little_Schemer_4th_2.pdf)
+
+## How to Dig Deep
+
+* [Functional Javascript with Underscore, Fogus](http://exordio.qfb.umich.mx/archivos%20pdf%20de%20trabajo%20umsnh/LIBROS%2014/Functional%20JavaScript.pdf)
+* [Functional Programming In Scala, Chiusano](http://scanlibs.com/functional-programming-in-scala)
+  * also we have a hard copy!
+* [Functional Programming Principles in Scala](https://www.coursera.org/course/progfun)
