@@ -10,4 +10,6 @@ Architecture as of 27 January 2016.
 
 ![](https://github.com/whereat/wiki/blob/master/images/current_android_architecture.png)
 
+* uses Retrofit (square.github.io/retrofit)
+
 # Web client
