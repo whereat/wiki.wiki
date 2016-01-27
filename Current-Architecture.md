@@ -8,4 +8,6 @@ Architecture as of 27 January 2016.
 
 # Android client
 
+![](https://github.com/whereat/wiki/blob/master/images/current_android_architecture.png)
+
 # Web client
