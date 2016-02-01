@@ -6,6 +6,7 @@ This is a document intended to help familiarize programmers just joining the whe
 * [Server](#server)
 * [Client](#client)
 * [Android](#android)
+* [Tooling] (#tooling)
 * [Security](#security)
 * [Continuous Integration](#ci)
 * [Functional Programming](#fb)
@@ -195,6 +196,47 @@ _______________________
 
 * MockWebServer
   * [MockWebserver Docs](https://github.com/square/okhttp/tree/master/mockwebserver)
+
+___________________________
+
+<a name="tooling">
+
+# Tooling
+Here is a list of all the tools needed to work with the whereat code. For further information regarding the setup of React Native, please read the [React Native Getting Started Guide](https://facebook.github.io/react-native/docs/getting-started.html).
+
+## Command Line Tools
+
+* [Homebrew](http://brew.sh/) - Package Management
+* [Node.js](https://nodejs.org/en/) - JavaScript runtime - `$ brew install node`
+* [watchman](https://facebook.github.io/watchman/docs/install.html) - File Watching - `$ brew install watchman`
+* [flow](http://flowtype.org/) - JavaScript type checking - `$ brew install flow`
+* [n](https://github.com/tj/n) - Node.js version management - `$ npm install -g n`
+* [wscat](https://github.com/websockets/wscat) - Command line websocket interaction - `$ npm install -g wscat`
+* [react-native](https://facebook.github.io/react-native/docs/getting-started.html#content) - Tools for working with react-native - `npm install -g react-native-cli`
+
+## GUIs
+
+#### Xcode
+[Download](https://developer.apple.com/xcode/) and install.
+
+#### IntelliJ Idea
+[Download](https://www.jetbrains.com/idea/#chooseYourEdition) and install the community edition and install the following plugins:
+* [Scala](https://plugins.jetbrains.com/plugin/?id=1347)
+* [SBT](https://plugins.jetbrains.com/plugin/5007?pr=)
+
+#### Android Studio
+[Download](http://developer.android.com/sdk/index.html) and select custom setup. Make sure the following are checked:
+* Performance (Intel HAXM)
+* Android Virtual Device
+* Android Support Repository
+* Android Support Library
+
+Add `/Users/<user>/Library/Android/sdk/tools/` to your `$PATH`
+
+When starting the Android emulator, you might need to specify the dns-server:
+```
+emulator -avd reactnative -dns-server 8.8.8.8 -verbose
+```
 
 ___________________________
 
