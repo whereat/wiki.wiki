@@ -10,6 +10,7 @@ This is a document intended to help familiarize programmers just joining the whe
 * [Security](#security)
 * [Continuous Integration](#ci)
 * [Functional Programming](#fb)
+
 ________________
 
 
