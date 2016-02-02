@@ -280,6 +280,15 @@ ___________________________
 
 ## CI Server
 
+## Ansible
+
+* [Docs](http://docs.ansible.com/ansible/index.html)
+
+## Packer
+
+* [Intro to Packer](https://www.packer.io/intro/)
+* [Building docker images with Packer](https://www.packer.io/docs/builders/docker.html)
+
 ### Go CD
 
 * [Docs](https://www.go.cd/documentation/user/current/index.html)
