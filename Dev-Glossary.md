@@ -2,6 +2,8 @@
 
 This is a document intended to help familiarize programmers just joining the where@ project familiarize themselves with the technologies used in the application's several components. It is composed as a collection of links grouped by application component and framework/library/paradigm. We hope to maintain this as a living document.
 
+If you have any questions that aren't answered here, feel free to address them to the [contributors mailing list](https://lists.riseup.net/www/info/whereat-contrib).
+
 # Table of Contents
 * [Server](#server)
 * [Client](#client)
@@ -11,7 +13,6 @@ This is a document intended to help familiarize programmers just joining the whe
 * [Continuous Integration](#ci)
 * [Functional Programming](#fb)
 
-To talk to the maintainer team, join the [contributors mailing list](https://lists.riseup.net/www/info/whereat-contrib).
 
 ________________
 
