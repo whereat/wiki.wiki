@@ -25,7 +25,7 @@ Redux, Immutable.js
 
 ####Android Custom MapView Component
 ######Potential Architecture
-
+![](https://github.com/whereat/wiki/blob/master/images/AndroidCustomMapViewComponent.png)
 
 ##Block Chaining
 
