@@ -23,3 +23,7 @@ Redux, Immutable.js
 - When we move our native mobile implementations to React Native, we will be plugging the above module into a fork of the [React Native Android Geolocation](https://github.com/lxsameer/react-native-geolocation-android) package.
 
 ###HMAC
+
+### Kafka as a relay server backend
+
+See https://github.com/ajablonski/websocket-scratch
