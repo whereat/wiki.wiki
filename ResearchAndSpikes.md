@@ -26,6 +26,12 @@ Redux, Immutable.js
 ####Android Custom MapView Component
 ######Potential Architecture
 ![](https://github.com/whereat/wiki/blob/master/images/AndroidCustomMapViewComponent.png)
+######Inspirations
+[Android Implementation of MapView Component Using Google Maps](https://github.com/lelandrichardson/react-native-maps)
+* Look at AirMapView and AirMapManager
+
+[Connect existing Android code to React](https://facebook.github.io/react-native/docs/embedded-app-android.html#content)
+
 
 ##Block Chaining
 
