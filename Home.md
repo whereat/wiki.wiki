@@ -4,6 +4,6 @@ To get started without the codebase, check out [Whereat-bash](https://github.com
 
 To learn more about the project, visit <https://whereat.io>.
 
-To see the our source code, visit <https://github.com/whereat>.
+To see our source code, visit <https://github.com/whereat>.
 
 To join our contributors mailing list, visit <https://lists.riseup.net/www/info/whereat-contrib>.
