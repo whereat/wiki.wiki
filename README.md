@@ -3,7 +3,7 @@ Where@ is a secure location-sharing app that helps users locate a crowd of peopl
 
 To learn more about the project, visit <https://whereat.io>.
 
-To see the rest of our source code, visit <https://github.com/whereat>.
+To see the our source code, visit <https://github.com/whereat>.
 
 To join our contributors mailing list, visit <https://lists.riseup.net/www/info/whereat-contrib>.
 
