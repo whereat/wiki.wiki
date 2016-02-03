@@ -14,3 +14,15 @@
 | Dev Environment and Ramp up Plan | Tim/Alex |
 | Send link to contrib list | Austin |
 | Document test creation in cards | Danielle |
+
+Inception Action Items| Owner
+--- | ---
+TW InfoSec Outreach | Greg
+Prerequisites for OTF Security Audit | Greg
+DFI newsletter | George
+DFI/OSCI outreach | Justin/Madelyn/Anirudh/George
+Sandy O. for allies in Valencia | Austin
+Media Training | Austin
+Logo | Madelyn
+Distinguish tasks for full time devs vs open source | Madelyn
+<del>TW buy-in for Spain | <del> Madelyn
