@@ -11,6 +11,8 @@ This is a document intended to help familiarize programmers just joining the whe
 * [Continuous Integration](#ci)
 * [Functional Programming](#fb)
 
+To talk to the maintainer team, join the [contributors mailing list](https://lists.riseup.net/www/info/whereat-contrib).
+
 ________________
 
 
