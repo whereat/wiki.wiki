@@ -33,7 +33,7 @@ and locating other members while spending as little time as possible using his p
 * horizontal communication ­ (chat between participants or between leaders)
 * validate identity ­ (make sure Jenn is who she says she is)
 
-###Refugee
+###Lamiya (Refugee)
 >The refugee wants to get from location A to location B via a safe route. They also care about sharing their location with trusted parties and being
 confident that who they are communicating with is in fact the person or organization they say they are.
 
