@@ -47,4 +47,6 @@ Redux, Immutable.js
 
 ## Kafka as a relay server backend
 
-See https://github.com/ajablonski/websocket-scratch
+Story #89 was a Spike involving Kafka integration with a simple Websocket chat server. The spike architecture is shown below, and the spike code can be found at https://github.com/ajablonski/websocket-scratch
+
+![](https://github.com/whereat/wiki/blob/master/images/89KafkaSpikeArchitecture.png)
