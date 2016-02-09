@@ -1,0 +1,3 @@
+The Docker configuration varies on a Mac varies from that on a Linux machine as the Docker Daemon only runs on Linux. The following diagram shows a conceptual understanding of the similarities and differences. Mac folder syncing may have an intermediate step on the docker-machine VM, but understanding this isn't necessary to understand that a local (Mac) folder is synced to a folder on the Docker container.
+
+![](https://github.com/whereat/wiki/blob/master/images/docker_diagram.png)
