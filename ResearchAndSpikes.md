@@ -50,3 +50,11 @@ Redux, Immutable.js
 Story #89 was a Spike involving Kafka integration with a simple Websocket chat server. The spike architecture is shown below, and the spike code can be found at https://github.com/ajablonski/websocket-scratch
 
 ![](https://github.com/whereat/wiki/blob/master/images/89KafkaSpikeArchitecture.png)
+
+##How to use websockets on React-Native
+
+We are planning to fork OkHttp to implement HPKP. [React Native’s Websocket](https://facebook.github.io/react-native/docs/network.html#websocket) solution for Android uses OkHTTP; so we plan on monkey patching this dependency. We created a [React Native client](https://github.com/anirudh-eka/ReactNativeWebSockets) and [Node server](https://github.com/timothyakampa/web-sockets) to test the websockets functionality.
+
+*Note: In IOS, React-Native is using a custom HTTP client, found [here](https://github.com/facebook/react-native/blob/master/Libraries/Network/RCTNetworking.m).*
+
+
