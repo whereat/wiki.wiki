@@ -1,0 +1,28 @@
+# Old Way: modified REST endpoint
+
+* `POST /update` receives a Location, returns a list of Locations
+* Horizontal scaling at application server layer, shared remote DB
+* No caching, bottleneck at DB layer
+
+![old-way](https://owncloud.whereat.io/index.php/s/xKZ1WjJQceh7ubJ)
+
+# New Way: Pure relay server
+
+* Maintain horizontal scaling at application server layer
+* Clients open persistent websocket with application server
+* Client sends one Location whenever they have a new one
+* Client receives one Location at a time from other clients, whenever they arrive from the websocket
+* Application server passes Locations through streams to Kafka
+* Kafka serverpushes all Locations to all Application servers, which pass them to all open websockets
+* Whole thing amounts to a large fan-out, with a mutable series of endpoints for each fan (like water flowing!)
+* In order to do this: maintain a mutable set of WebSocketActorRefs in a DispatchActor, through which Kafka Consumer messages are routed and broadcast to WebSocketActors (and thus to websockets)
+
+![new-way-1](https://owncloud.whereat.io/index.php/s/fCg6NFP8ZPdFzyD)
+![new-way-2](https://owncloud.whereat.io/index.php/s/5Ne7bJema1YM9ZK)
+![new-way-3](https://owncloud.whereat.io/index.php/s/3qm1lQzqrwlAQRa)
+![new-way-4](https://owncloud.whereat.io/index.php/s/t0feckWraeh64i3)
+
+Some scratch code as proof of concept:
+
+![scratch-code](https://owncloud.whereat.io/index.php/s/YNft6giY8441ctR)
+
