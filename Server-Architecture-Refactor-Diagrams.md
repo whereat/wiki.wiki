@@ -17,10 +17,10 @@
 * Whole thing amounts to a large fan-out, with a mutable series of endpoints for each fan (like water flowing!)
 * In order to do this: maintain a mutable set of WebSocketActorRefs in a DispatchActor, through which Kafka Consumer messages are routed and broadcast to WebSocketActors (and thus to websockets)
 
-![new-way-1](https://owncloud.whereat.io/index.php/s/fCg6NFP8ZPdFzyD)
-![new-way-2](https://owncloud.whereat.io/index.php/s/5Ne7bJema1YM9ZK)
-![new-way-3](https://owncloud.whereat.io/index.php/s/3qm1lQzqrwlAQRa)
-![new-way-4](https://owncloud.whereat.io/index.php/s/t0feckWraeh64i3)
+![new-way-1](https://owncloud.whereat.io/index.php/apps/files/?dir=%2Fmain%2Fshared%2Fdesign#/main/shared/design/new-way-1.png)
+![new-way-2](https://owncloud.whereat.io/index.php/apps/files/?dir=%2Fmain%2Fshared%2Fdesign#/main/shared/design/new-way-2.png)
+![new-way-3](https://owncloud.whereat.io/index.php/apps/files/?dir=%2Fmain%2Fshared%2Fdesign#/main/shared/design/new-way-3.png)
+![new-way-4](https://owncloud.whereat.io/index.php/apps/files/?dir=%2Fmain%2Fshared%2Fdesign#/main/shared/design/new-way-4.png)
 
 Some scratch code as proof of concept:
 
