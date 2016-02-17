@@ -4,7 +4,7 @@
 * Horizontal scaling at application server layer, shared remote DB
 * No caching, bottleneck at DB layer
 
-![old-way](https://owncloud.whereat.io/index.php/s/xKZ1WjJQceh7ubJ)
+![old-way](https://owncloud.whereat.io/index.php/apps/files_sharing/ajax/publicpreview.php?x=1920&y=607&a=true&file=old-way1.png&t=xKZ1WjJQceh7ubJ&scalingup=0)
 
 # New Way: Pure relay server
 
