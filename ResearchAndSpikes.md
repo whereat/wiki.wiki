@@ -32,6 +32,41 @@ Redux, Immutable.js
 
 [Connect existing Android code to React](https://facebook.github.io/react-native/docs/embedded-app-android.html#content)
 
+####iOS MapView Component
+######Potential Architecture
+Use the MapView provided by ReactNative, with MKTileOverlay pointing to an open source map tile provider (eg. openstreetmap). 
+######Explanation
+If the tile overlay for MapKit is set to an open source map tile provider so that we are not dependent on a closed source map tile provider like Apple or Google. 
+
+Proof of Concept that using openstreetmap MapKit tile overlays do not communicate with Apple's servers
+
+1. Open Charles, install iOS SSL certificate
+1. Reset iOS simulator (Top Menu -> Reset Content and Settings) to ensure nothing is cached. Run an iOS app with a MapKit MKMapView.
+1. Observe in Charles traffic hitting apple site downloading tile .png files (eg. gape21.ls.apple.com)
+1. Switch code in viewController with example code below
+1. Run app, observe traffic while scrolling around map, and see that only openstreetmap servers are hit and not apple servers. 
+
+######Example iOS Code
+
+
+    class ViewController: UIViewController, MKMapViewDelegate {
+	    @IBOutlet weak var mapView: MKMapView!
+	    override func viewDidLoad() {
+	        super.viewDidLoad()
+	        let template = "http://tile.openstreetmap.org/{z}/{x}/{y}.png"
+	        let overlay = MKTileOverlay(URLTemplate: template)
+	        overlay.canReplaceMapContent = true
+	        mapView.addOverlay(overlay, level: .AboveLabels)
+	    }
+
+	    func mapView(mapView: MKMapView, rendererForOverlay overlay: MKOverlay) -> MKOverlayRenderer {
+	        if (overlay is MKTileOverlay) {
+	            return MKTileOverlayRenderer(overlay: overlay)
+	        } else {
+	            return MKOverlayPathRenderer()
+	        }
+	    }
+	}
 
 ##Block Chaining
 
@@ -56,5 +91,3 @@ Story #89 was a Spike involving Kafka integration with a simple Websocket chat s
 We are planning to fork OkHttp to implement HPKP. [React Native’s Websocket](https://facebook.github.io/react-native/docs/network.html#websocket) solution for Android uses OkHTTP; so we plan on monkey patching this dependency. We created a [React Native client](https://github.com/anirudh-eka/ReactNativeWebSockets) and [Node server](https://github.com/timothyakampa/web-sockets) to test the websockets functionality.
 
 *Note: In IOS, React-Native is using a custom HTTP client, found [here](https://github.com/facebook/react-native/blob/master/Libraries/Network/RCTNetworking.m).*
-
-
