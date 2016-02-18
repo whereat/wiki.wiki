@@ -27,3 +27,11 @@
     - Remove thing
     - Modify thing
 ```
+
+#### Branching strategy
+We are using the common forking git workflow. (Detailed description can be found [here](https://www.atlassian.com/git/tutorials/comparing-workflows/forking-workflow).)
+Basic details:
+- Contributor creates a fork of the master repo.
+- Contributor merges changes back into the master repo through pull requests.
+- Code handoffs can occur by adding another contributor's fork as a remote and fetching.
+- There will be no feature branches on the master repo; there may be feature branches on forks.
