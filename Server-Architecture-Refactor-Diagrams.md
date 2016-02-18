@@ -26,3 +26,7 @@ Some scratch code as proof of concept:
 
 ![scratch-code](https://owncloud.whereat.io/index.php/apps/files_sharing/ajax/publicpreview.php?x=1920&y=607&a=true&file=websocket-code-USE.png&t=YNft6giY8441ctR&scalingup=0)
 
+A diagram showing the way Akka Stream will be used:
+
+![akka-server-architecture](https://github.com/whereat/wiki/blob/master/images/akka_stream_server_architecture.png)
+
