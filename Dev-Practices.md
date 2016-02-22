@@ -37,7 +37,7 @@ Basic details:
 - There will be no feature branches on the master repo; there may be feature branches on forks.
 
 
-#### Proposed plan for managing react-native dependency
+## Proposed plan for managing react-native dependency
 
 * Create whereat/react-native fork
 * Point whereat-native react-native dependency to whereat/react-native fork current stable version branch (0.20)
