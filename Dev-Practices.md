@@ -35,3 +35,25 @@ Basic details:
 - Contributor merges changes back into the master repo through pull requests.
 - Code handoffs can occur by adding another contributor's fork as a remote and fetching.
 - There will be no feature branches on the master repo; there may be feature branches on forks.
+
+
+#### Proposed plan for managing react-native dependency
+
+* Create whereat/react-native fork
+* Point whereat-native react-native dependency to whereat/react-native fork current stable version branch (0.20)
+
+When react-native changes need to be made:
+* Refer to react-native’s contribution guide and testing guide
+* Create/Use react-native on user’s personal account
+* Implement new feature on master branch, make sure tests pass
+* Cherry-pick the new commits onto the current stable branch (eg: 0.20-stable)
+* Submit two pull requests: 
+   * {personal_account}/react-native:{stable-branch} into whereat/react-native:{stable-branch}
+   * {personal_account}/react-native:master into facebook/react-native:master
+* Make sure tests pass, either locally or on Facebook’s react-native CI
+* Merge pull request to whereat/react-native
+
+When Facebook releases a new react-native version:
+* Make sure the new version has our pull requests merged
+* Rebase whereat/react-native with facebook/react-native
+* Point whereat-native react-native dependency to whereat/react-native fork the new stable version branch
