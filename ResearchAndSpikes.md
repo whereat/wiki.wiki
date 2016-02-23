@@ -1,5 +1,101 @@
 #Research Initiatives/Spikes
 
+##EC2 Container Service
+
+Working ECS task JSON configuration (with environment variable values and AWS identifiers omitted).
+Runs on single t2.micro.
+
+```
+{
+  "requiresAttributes": [],
+  "taskDefinitionArn": "",
+  "status": "ACTIVE",
+  "revision": 1,
+  "containerDefinitions": [
+    {
+      "volumesFrom": [],
+      "memory": 900,
+      "extraHosts": null,
+      "dnsServers": null,
+      "disableNetworking": null,
+      "dnsSearchDomains": null,
+      "portMappings": [
+        {
+          "hostPort": 80,
+          "containerPort": 5000,
+          "protocol": "tcp"
+        }
+      ],
+      "hostname": null,
+      "essential": true,
+      "entryPoint": [
+        "bash",
+        "-c",
+        "cd /whereat-location-server/ && sbt run"
+      ],
+      "mountPoints": [],
+      "name": "whereat-location-server",
+      "ulimits": null,
+      "dockerSecurityOptions": null,
+      "environment": [
+        {
+          "name": "WHEREAT_PKP_PUBLIC_KEY",
+          "value": ""
+        },
+        {
+          "name": "WHEREAT_DEV_DATABASE_URL",
+          "value": ""
+        },
+        {
+          "name": "WHEREAT_TEST_DATABASE_URL_1",
+          "value": ""
+        },
+        {
+          "name": "WHEREAT_PKP_REPORT_URI",
+          "value": ""
+        },
+        {
+          "name": "WHEREAT_TEST_DATABASE_URL_2",
+          "value": ""
+        },
+        {
+          "name": "WHEREAT_PKP_MAX_AGE",
+          "value": ""
+        },
+        {
+          "name": "WHEREAT_PKP_BACKUP_KEY",
+          "value": ""
+        },
+        {
+          "name": "WHEREAT_PKP_EMERGENCY_KEY",
+          "value": ""
+        },
+        {
+          "name": "WHEREAT_ENVIRONMENT",
+          "value": ""
+        },
+        {
+          "name": "WHEREAT_PROD_DATABASE_URL",
+          "value": ""
+        }
+      ],
+      "links": [],
+      "workingDirectory": null,
+      "readonlyRootFilesystem": null,
+      "image": "whereat/whereat-location-server:0.1",
+      "command": [],
+      "user": null,
+      "dockerLabels": null,
+      "logConfiguration": null,
+      "cpu": 10,
+      "privileged": null
+    }
+  ],
+  "volumes": [],
+  "family": "whereat-location-server-task"
+}
+```
+
 ##AWS Beanstalk
 
 Upload a .zip containing a Dockerfile. A sample Dockerfile that got the application running in the spike was:
