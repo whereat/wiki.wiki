@@ -43,7 +43,7 @@ Basic details:
 * Point whereat-native react-native dependency to whereat/react-native fork current stable version branch (0.20)
 
 When react-native changes need to be made:
-* Refer to react-native’s contribution guide and testing guide
+* Refer to react-native’s [contribution guide](https://github.com/facebook/react-native/blob/master/CONTRIBUTING.md) and [testing guide](https://facebook.github.io/react-native/docs/testing.html)
 * Create/Use react-native on user’s personal account
 * Implement new feature on master branch, make sure tests pass
 * Cherry-pick the new commits onto the current stable branch (eg: 0.20-stable)
