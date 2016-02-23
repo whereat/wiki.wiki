@@ -2,28 +2,11 @@
 
 ##AWS Beanstalk
 
-Upload a .zip containing two files -- a Dockerfile and a Dockerrun.aws.json file. The contents of each for Spike code that got the application running were:
-
-Dockerrun.aws.json:
-
-```
-{
-  "AWSEBDockerrunVersion": "1",
-  "Logging": "/tmp/sample-app",
-  "Image": {
-    "Name": "whereat/whereat-location-server:0.1",
-  	"Update": "false"
-  },
-  "Ports": [
-    { "ContainerPort": "5000" }
-  ]
-}
-```
-
-Dockerfile:
+Upload a .zip containing a Dockerfile. A sample Dockerfile that got the application running in the spike was:
 
 ```
 FROM whereat/whereat-location-server:0.1
+
 ENV WHEREAT_ENVIRONMENT=...
 ENV WHEREAT_STRIPE_SECRET_KEY_TEST=...
 ENV WHEREAT_STRIPE_SECRET_KEY_PROD=...
