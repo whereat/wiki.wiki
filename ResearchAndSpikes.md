@@ -228,6 +228,7 @@ Proof of Concept that using OpenStreetMap MapKit tile overlays and CoreLocation 
 - Because there is no iOS analog to the Google FusedLocationProvider API that we found, we will use iOS's built-in Core Location framework. From what we've seen, it doesn't log data, and any framework that we use is going to use Core Location anyway, as it's the only access point to any geolocation information.  React Native provides a geolocation polyfill that utilizes Core Location on iOS. It is all we need.
 - A good example is found n the FB [docs](https://facebook.github.io/react-native/docs/geolocation.html#content)
 - **NOTE:** Using the React Native built-in component for iOS and a custom component for android means that wherever they are used in the react native app, there must be two files, one for each environment, XXX.ios.js and XXX.android.js. The implementation of the files will be mostly the same, but refer to different React components.
+- Useful reference for CoreLocation API explanation on accuracy and sources and battery life: http://sense360.com/blog/location-api-usecase/
 
 ##HMAC
 
