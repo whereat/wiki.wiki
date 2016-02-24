@@ -170,7 +170,7 @@ Redux, Immutable.js
 ######Explanation
 If the tile overlay for MapKit is set to an open source map tile provider so that we are not dependent on a closed source map tile provider like Apple or Google. 
 
-Proof of Concept that using OpenStreetMap MapKit tile overlays and CoreLocation do not communicate with Apple's servers: See below steps, OR use the spike OpenStreetMap iOS project with [netfox](https://github.com/kasketis/netfox) logging to see that Apple's servers are not hit. The spike project is attached to mingle cards 107 and 116. 
+Proof of Concept that using OpenStreetMap MapKit tile overlays and CoreLocation do not communicate with Apple's servers: See below steps, OR use the spike OpenStreetMap iOS project with [netfox](https://github.com/kasketis/netfox) logging to see that Apple's servers are not hit. The spike project is attached to mingle cards 115 and 116. 
 
 1. Open Charles, install iOS SSL certificate
 1. Reset iOS simulator (Top Menu -> Reset Content and Settings) to ensure nothing is cached. Run an iOS app with a MapKit MKMapView and get user's location using CoreLocation.
