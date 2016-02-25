@@ -38,22 +38,64 @@ Basic details:
 
 
 ## Proposed plan for managing react-native dependency
-
-* Create whereat/react-native fork
-* Point whereat-native react-native dependency to whereat/react-native fork current stable version branch (0.20)
+In order to use a stable react-native version while also implementing our own changes to react-native, we forked facebook/react-native to whereat/react-native. Then we pointed the whereat-native react-native dependency to the whereat/react-native current stable version branch (0.20) in the package.json:
+```
+# package.json in whereat/whereat-native
+    "dependencies": {
+       "react-native": "git@github.com:whereat/react-native.git#0.20-stable"
+    }
+```
 
 When react-native changes need to be made:
+### Setup
 * Refer to react-native’s [contribution guide](https://github.com/facebook/react-native/blob/master/CONTRIBUTING.md) and [testing guide](https://facebook.github.io/react-native/docs/testing.html)
-* Create/Use react-native on user’s personal account
-* Implement new feature on master branch, make sure tests pass
-* Cherry-pick the new commits onto the current stable branch (eg: 0.20-stable)
+* Fork react-native on user’s personal account
+  * Clone the fork: `git clone git@github.com:{username}/react-native.git`
+  * Create a remote for whereat: `git remote add whereat git@github.com:whereat/react-native.git`
+  * Set up a branch to track whereat/react-native{stable-branch}: 
+```
+git fetch whereat 0.20-stable
+git checkout -b 0.20-stable whereat/0.20-stable
+```
+
+### Development
+* Implement new feature on new branch from master, make sure tests pass
+```
+git checkout master
+git checkout -b branch-name
+// do the work, commit
+```
+
+### Pushing Changes
+* Rebase with local stable branch with whereat-native stable branch
+```
+git checkout 0.20-stable
+git rebase whereat/0.20-stable
+```
+* Cherry-pick the new commits onto the current stable branch
+```
+// picks commits on branch-name that have been added on top of master
+git cherry-pick master..branch-name
+```
+* Make sure tests pass, either locally or on Facebook’s react-native CI
+```
+./scripts/objc-test.sh
+flow check && npm test -- '\/Libraries\/'
+./scripts/e2e-test.sh
+```
 * Submit two pull requests: 
    * {personal_account}/react-native:{stable-branch} into whereat/react-native:{stable-branch}
    * {personal_account}/react-native:master into facebook/react-native:master
-* Make sure tests pass, either locally or on Facebook’s react-native CI
 * Merge pull request to whereat/react-native
 
+### Updating whereat/react-native
 When Facebook releases a new react-native version:
 * Make sure the new version has our pull requests merged
 * Rebase whereat/react-native with facebook/react-native
 * Point whereat-native react-native dependency to whereat/react-native fork the new stable version branch
+```
+# Example package.json
+    "dependencies": {
+       "react-native": "git@github.com:whereat/react-native.git#{NEW-STABLE-VERSION}-stable"
+    }
+```
