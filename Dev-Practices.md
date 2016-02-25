@@ -42,7 +42,7 @@ In order to use a stable react-native version while also implementing our own ch
 ```
 # package.json in whereat/whereat-native
     "dependencies": {
-       "react-native": "git@github.com:whereat/react-native.git#0.20-stable"
+        "react-native": "git+https://github.com/whereat/react-native.git#0.20-stable"
     }
 ```
 
@@ -96,6 +96,6 @@ When Facebook releases a new react-native version:
 ```
 # Example package.json
     "dependencies": {
-       "react-native": "git@github.com:whereat/react-native.git#{NEW-STABLE-VERSION}-stable"
+       "react-native": "git+https://github.com/whereat/react-native.git#{NEW-STABLE-VERSION}-stable"
     }
 ```
