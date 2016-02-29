@@ -1,6 +1,8 @@
 ## Server
 ### Preparing the Virtual Machine
-Launch EC2 t2.micro instance provisioned with [Amazon Linux AMI](https://aws.amazon.com/marketplace/pp/B00CIYTQTC)
+First, launch an EC2 t2.micro instance provisioned with [Amazon Linux AMI](https://aws.amazon.com/marketplace/pp/B00CIYTQTC) and SSH into it.
+
+TODO: Ensure security policies are correct and document those.
 
 **git** - required to poll our remote repositories for changes.
 ```
@@ -30,3 +32,8 @@ sudo chown go /etc/go/passwd
 sudo chmod 400 /etc/go/passwd
 ```
 Finally, you may point the [server to the password file](https://www.go.cd/documentation/user/15.3.0/configuration/dev_authentication.html#file-based-authentication).
+
+## Agents
+Follow the [official documentation](https://www.go.cd/documentation/user/current/installation/installing_go_agent.html) for setting up Go CD agents. Provision as required. Consider having an agent provisioned identical to each application environment.
+
+Don't forget to edit the configuration to point the agent at the server. 
