@@ -23,8 +23,11 @@ Using the `htpasswd` utility, we will create a password file. The first time we 
 # First run creates the file
 sudo htpasswd -c -s /etc/go/passwd where@admin
 
-# Second run, we append to the already created file
+# Second and third runs, we append to the already created file
 sudo htpasswd -s /etc/go/passwd where@team
+
+# For slack hook integrations
+sudo htpasswd -s /etc/go/passwd where@slack
 ```
 Once the user accounts have been defined, the permissions of the htpasswd file must be modified to work with the server. It must be owned by go, and read-only.
 ```
