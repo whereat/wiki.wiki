@@ -7,8 +7,9 @@ These are instructions for setting up your local environment to contribute to th
 * Note: Android Studio requires the [Java JDK](https://www.java.com/en/download/).
 1. Follow [directions to get React Native running](https://facebook.github.io/react-native/docs/getting-started.html) and [setting up android development environment](https://facebook.github.io/react-native/docs/android-setup.html)
 1. In your terminal, navigate to whereat-native and run npm install
-1. Set up Android Native code as a project in Android Studio
+1. Set up Android native code as a project in Android Studio
    1. Import project, navigate to the build.gradle file for whereat-native/android
+1. Set up React native code as a project in your favorite javascript IDE
 
 ## Running App on Android Emulator
 1. In the Android Studio menu bar select Tools>Android>AVD Manager. This will open a client for selecting an emulator
