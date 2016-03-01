@@ -10,3 +10,9 @@ These are instructions for setting up your local environment to contribute to th
 1. Set up Android Native code as a project in Android Studio
    1. Import project, navigate to the build.gradle file for whereat-native/android
 
+## Running App on Android Emulator
+1. In the Android Studio menu bar select Tools>Android>AVD Manager. This will open a client for selecting an emulator
+1. Go through the wizard for configuring an emulator, the defaults should be fine.
+1. Select the play button next to the emulator that you just configured.
+1. In your command line, navigate to $WHEREAT_ROOT/whereat-native and run `react-native run-android`. This will start up where@ and deploy it to your emulator.
+1. In your emulator, open the where@ app (if it's not opened automatically) and play around!
