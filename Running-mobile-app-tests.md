@@ -4,11 +4,11 @@
 2. In case you don't have [appium](http://appium.io/) installed globally, run `npm -g install appium`
 
 ## Running Unit tests
-Run command `grunt ut`
+Run command `grunt unit-test` OR `grunt ut`
 
-## Running End to end tests
+## Running End to End tests on Android
 1. Open your favorite [android emulator](http://developer.android.com/tools/help/emulator.html)
-2. Run command `grunt android-ft`
+2. Run command `grunt android-functional-test` OR `grunt aft`
 
 ## Running All tests
 Run command `grunt`
