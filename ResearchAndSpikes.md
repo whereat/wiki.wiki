@@ -214,6 +214,20 @@ Proof of Concept that using OpenStreetMap MapKit tile overlays and CoreLocation 
 
 	}
 
+###### Example code for getting iOS location module running in a boilerplate iOS project
+Refer to Facebook's react-native [MapView documentation](https://facebook.github.io/react-native/docs/mapview.html)
+```
+render() {
+      return (
+        <MapView
+          style={styles.map}
+          showsUserLocation={true}
+          followUserLocation={true}
+        />
+      );
+    }
+```
+
 ##Block Chaining
 
 ##Server vs No Server
