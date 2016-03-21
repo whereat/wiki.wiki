@@ -260,7 +260,7 @@ We are planning to fork OkHttp to implement HPKP. [React Native’s Websocket](h
 
 ## Key Exchange
 
-# Safe Slinger
+### Safe Slinger
 
 * [homepage](https://www.cylab.cmu.edu/safeslinger/)
 * [github: android](https://github.com/safeslingerproject/safeslinger-android)
