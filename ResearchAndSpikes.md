@@ -257,3 +257,14 @@ Story #89 was a Spike involving Kafka integration with a simple Websocket chat s
 We are planning to fork OkHttp to implement HPKP. [React Native’s Websocket](https://facebook.github.io/react-native/docs/network.html#websocket) solution for Android uses OkHTTP; so we plan on monkey patching this dependency. We created a [React Native client](https://github.com/anirudh-eka/ReactNativeWebSockets) and [Node server](https://github.com/timothyakampa/web-sockets) to test the websockets functionality.
 
 *Note: In IOS, React-Native is using a custom HTTP client, found [here](https://github.com/facebook/react-native/blob/master/Libraries/Network/RCTNetworking.m).*
+
+## Key Exchange
+
+# Safe Slinger
+
+* [homepage](https://www.cylab.cmu.edu/safeslinger/)
+* [github: android](https://github.com/safeslingerproject/safeslinger-android)
+* [android dev demo](https://play.google.com/store/apps/details?id=edu.cmu.cylab.starslinger.demo)
+* [github: ios](https://github.com/safeslingerproject/safeslinger-ios)
+* [ios dev demo](https://itunes.apple.com/app/safeslinger-exchange-for-developers/id909442873)
+* [wiki](https://github.com/safeslingerproject/safeslinger-media/wiki)
