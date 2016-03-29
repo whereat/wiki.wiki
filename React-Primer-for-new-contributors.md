@@ -37,15 +37,3 @@ and displays them in different ways according to user input. Test all of your co
 # Step 6: Putting all the pieces together
 
 * Refactor your Star Wars project from Step 4 as a React Native app. Test all of your code using mocha and enzyme.
-* 
-
-
-
-
-
-
-
-
-
-* Watch[this presentation](https://speakerdeck.com/jmorrell/jsconf-uy-flux-those-who-forget-the-past-dot-dot-dot-1)
-
