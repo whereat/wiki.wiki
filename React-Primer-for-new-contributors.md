@@ -1,5 +1,7 @@
 React Native is powerful but relies heavily on a lot of highly idiosyncratic conventions. This primer is to help people who are new to the project become familiar with those conventions as quickly as possible so they can start contributing to the mobile part of the codebase. Suggestions for how to make it better very welcome!
 
+__NOTE:__ This primer assumes a pre-existing familiarity with Javascript. If you don't have that or would like to brush up, [this workshop](https://github.com/sethvincent/javascripting) from nodeschool.io is a great place to start! :)
+
 # Step 1: React
 
 * Read  [Thinking in React](https://facebook.github.io/react/docs/thinking-in-react.html) and complete the example to-do app in a local file on your machine.
