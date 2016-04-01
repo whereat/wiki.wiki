@@ -1,6 +1,6 @@
 
-+[![Open tickets](https://badge.waffle.io/whereat/wiki.svg?label=ready&title=open tickets)](http://waffle.io/whereat/wiki)
-+[![Gitter](https://badges.gitter.im/whereat/contrib.svg)](https://gitter.im/whereat/contrib?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=body_badge)
+[![Open tickets](https://badge.waffle.io/whereat/wiki.svg?label=ready&title=open tickets)](http://waffle.io/whereat/wiki)
+[![Gitter](https://badges.gitter.im/whereat/contrib.svg)](https://gitter.im/whereat/contrib?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=body_badge)
 ___________________
 
 Welcome to the where@ wiki! We hope to get it better organized soon. Here are a few good starting points for folks who want to contribute to the project or talk with us about it:
