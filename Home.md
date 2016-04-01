@@ -1,9 +1,26 @@
-Welcome to Welcome to the where@ wiki! It's new! We hope to get it better organized soon. For starters, check out the brain dump in the [Dev Glossary](./Dev-Glossary).
 
-To get started without the codebase, check out [Whereat-bash](https://github.com/whereat/whereat-bash).
++[![Open tickets](https://badge.waffle.io/whereat/wiki.svg?label=ready&title=open tickets)](http://waffle.io/whereat/wiki)
++[![Gitter](https://badges.gitter.im/whereat/contrib.svg)](https://gitter.im/whereat/contrib?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=body_badge)
+___________________
 
-To learn more about the project, visit <https://whereat.io>.
+Welcome to the where@ wiki! We hope to get it better organized soon. Here are a few good starting points for folks who want to contribute to the project or talk with us about it:
 
-To see our source code, visit <https://github.com/whereat>.
+## To Learn the Basics:
 
-To join our contributors mailing list, visit <https://lists.riseup.net/www/info/whereat-contrib>.
+* Checkout <whereat.io>
+* The ["Our Story"]() and ["What Makes It Tick?"]() posts are great places to start!
+
+## To Contribute Code
+
+* Check out our [waffle board](http://waffle.io/whereat/wiki), where we track, prioritize, and assign open issues.
+* Peruse [our repos](https://github.com/whereat/) -- most of the action is in the `whereat-location-server` (backend) and `whereat-native` (mobile client) repos.
+* Use some of our [bash scripts](https://github.com/whereat/whereat-bash) to get your dev box and toolchain set up.
+* Consult the rest of this wiki for explanations of the stack -- the [React Native primer](./React-Primer-for-new-contributors) and [Dev Glossary](./Dev-Glossary) are particularly helpful resources
+
+## To talk to the team:
+
+* Drop into our [gitter chat room](https://gitter.im/whereat/contrib) -- great place to ask questions about finding your way around the code base or what stories to pick up!
+* Join our contributors [mailing list](https://lists.riseup.net/www/info/whereat-contrib)
+* Shoot us an email at <whereat.admin@riseup.net> (PGP Key coming soon!)
+* Tweet at us at @whereatio
+
