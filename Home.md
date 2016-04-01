@@ -8,7 +8,8 @@ Welcome to the where@ wiki! We hope to get it better organized soon. Here are a 
 ## To Learn the Basics:
 
 * Checkout <whereat.io>
-* The ["Our Story"]() and ["What Makes It Tick?"]() posts are great places to start!
+* The ["Our Story"](https://whereat.io/our-story/) and ["What Makes Where@ Tick?"](https://whereat.io/2015/12/12/architecture/) posts are great places to start!
+* Look at slide decks from [some of our talks](./Talks)
 
 ## To Contribute Code
 
