@@ -22,6 +22,7 @@ Welcome to the where@ wiki! We hope to get it better organized soon. Here are a 
 
 * Drop into our [gitter chat room](https://gitter.im/whereat/contrib) -- great place to ask questions about finding your way around the code base or what stories to pick up!
 * Join our contributors [mailing list](https://lists.riseup.net/www/info/whereat-contrib)
-* Shoot us an email at <whereat.admin@riseup.net> (PGP Key coming soon!)
 * Tweet at us at @whereatio
+* Shoot us an email at <whereat.admin@riseup.net> 
+  * PGP Fingerprint: E018 14FE D814 BAE1 4C85  7E27 7119 CCD7 5BE9 0510
 
