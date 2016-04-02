@@ -1,5 +1,5 @@
 
-[![Open tickets](https://badge.waffle.io/whereat/wiki.svg?label=ready&title=stories in "ready")](http://waffle.io/whereat/wiki)
+[![Open tickets](https://badge.waffle.io/whereat/wiki.svg?label=ready&title=ready stories)](http://waffle.io/whereat/wiki)
 [![Gitter](https://badges.gitter.im/whereat/contrib.svg)](https://gitter.im/whereat/contrib?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=body_badge)
 ___________________
 
