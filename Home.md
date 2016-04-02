@@ -21,9 +21,9 @@ Welcome to the where@ wiki! We hope to get it better organized soon. Here are a 
 ## To talk to the team:
 
 * Drop into our [gitter chat room](https://gitter.im/whereat/contrib) -- great place to ask questions about finding your way around the code base or what stories to pick up!
-* Join our contributors [mailing list](https://lists.riseup.net/www/info/whereat-contrib)
+* Join our [contributors mailing list](https://lists.riseup.net/www/info/whereat-contrib)
 * Tweet at us at [@whereatio](https://twitter.com/whereatio)
 * Shoot us an email at <whereat.admin@riseup.net> 
-  * PGP Fingerprint: E018 14FE D814 BAE1 4C85  7E27 7119 CCD7 5BE9 0510
+  * PGP Fingerprint: `E018 14FE D814 BAE1 4C85  7E27 7119 CCD7 5BE9 0510`
   * Public key verifiable at: <https://keybase.io/whereat.io>
 
