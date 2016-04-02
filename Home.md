@@ -1,5 +1,5 @@
 
-[![Open tickets](https://badge.waffle.io/whereat/wiki.svg?label=ready&title=open tickets)](http://waffle.io/whereat/wiki)
+[![Open tickets](https://badge.waffle.io/whereat/wiki.svg?label=ready&title=stories in "ready")](http://waffle.io/whereat/wiki)
 [![Gitter](https://badges.gitter.im/whereat/contrib.svg)](https://gitter.im/whereat/contrib?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=body_badge)
 ___________________
 
@@ -22,7 +22,7 @@ Welcome to the where@ wiki! We hope to get it better organized soon. Here are a 
 
 * Drop into our [gitter chat room](https://gitter.im/whereat/contrib) -- great place to ask questions about finding your way around the code base or what stories to pick up!
 * Join our contributors [mailing list](https://lists.riseup.net/www/info/whereat-contrib)
-* Tweet at us at @whereatio
+* Tweet at us at [@whereatio](https://twitter.com/whereatio)
 * Shoot us an email at <whereat.admin@riseup.net> 
   * PGP Fingerprint: E018 14FE D814 BAE1 4C85  7E27 7119 CCD7 5BE9 0510
 
