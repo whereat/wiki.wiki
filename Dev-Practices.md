@@ -1,10 +1,24 @@
-## Code
+## Code Style Guide(s)
 * Please comment your code appropriately.
 
 ### JavaScript
-* Must use `require('...')` instead of `import ... as ... from '...'`
+
+* Use ES6 Syntax. In particular...
+* Use `const` and `let`, not `var`
+* Use arrow functions
+* Store references to functions as values instead of using the `function` keyword., Ie:
+
+  ```javascript
+  const foo = (bar) => 'baz'; // <-- yes!
+  function foo(bar){ return 'baz'; } // <-- no! 
+  ```
+* use `import` and `export` instead of `module.exports = ...` and `require` statements
+* use string templates instead of concatenation operators
+* use semicolons
+
 
 ## General
+
 * You are responsible for finding QA and arranging for them to test your story.
 * Before you start a story, kick it off with the author, as well as a subject matter expert.
 * After you finish a story, it must be desk checked with your arranged QA as well as one other person.
