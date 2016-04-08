@@ -25,5 +25,5 @@ Welcome to the where@ wiki! We hope to get it better organized soon. Here are a 
 * Tweet at us at [@whereatio](https://twitter.com/whereatio)
 * Shoot us an email at <whereat.admin@riseup.net> 
   * PGP Fingerprint: `E018 14FE D814 BAE1 4C85  7E27 7119 CCD7 5BE9 0510`
-  * Public key verifiable at: <https://keybase.io/whereat.io>
+  * Public key verifiable at: <https://keybase.io/whereat>
 
