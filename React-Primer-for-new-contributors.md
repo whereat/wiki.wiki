@@ -1,6 +1,6 @@
 React Native is powerful but relies heavily on a lot of highly idiosyncratic conventions. This primer is to help people who are new to the project become familiar with those conventions as quickly as possible so they can start contributing to the mobile part of the codebase. Suggestions for how to make it better very welcome!
 
-__NOTE:__ This primer assumes a pre-existing familiarity with Javascript. If you don't have that or would like to brush up, [this workshop](https://github.com/sethvincent/javascripting) from nodeschool.io or [this book by Reginald Braithwaite](https://leanpub.com/javascriptallongesix) are great places to start! :)
+__NOTE:__ This primer assumes a pre-existing familiarity with JavaScript and its new (as of mid-2015) syntax defined in [the ECMAScript6 (aka ES2015) specification](http://www.ecma-international.org/ecma-262/6.0/). If you don't have that or would like to brush up, [this workshop](https://github.com/sethvincent/javascripting) from nodeschool.io or [this book by Reginald Braithwaite](https://leanpub.com/javascriptallongesix) are great places to refresh your JavaScript and [this ES6 Overview](https://ponyfoo.com/articles/es6) will familiarize you with the latest JavaScript syntax! :)
 
 # Step 1: React
 
