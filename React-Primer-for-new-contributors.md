@@ -39,3 +39,10 @@ and displays them in different ways according to user input. Test all of your co
 # Step 6: Putting all the pieces together
 
 * Refactor your Star Wars project from Step 4 as a React Native app. Test all of your code using mocha and enzyme.
+
+# Extra Credit: Dan Abramov Videos
+
+Dan Abramov has two widely-acclaimed set of [egghead.io](https://egghead.io/) videos on using React with Redux. Work through them to familiarize yourself with some common idioms and conventions for working with this stack:
+
+* [Getting Started with Redux](https://egghead.io/courses/getting-started-with-redux)
+* [Building React Applications with Idiomatic Redux](https://egghead.io/courses/building-react-applications-with-idiomatic-redux)
