@@ -1,4 +1,289 @@
-# Understanding Signal
+# Should Where@ Use the Signal Protocol
+
+Signal is famously user-friendly and has great legibility as an end-to-end encrypted service. __But__ it uses a server layer to mediate both key negotiation and message dispatch. Where@ has gone to great lengths in its design to avoid having a server to protect against state-level actors whom we assume could either (1) compromise it or (2) compel us to hand over information mantained on it without telling anyone.
+
+The purpose of this page is to collaboratively evaluate the trade-off between (1) usability and impecable security for the *contents* of communications offered by the Signal protocol as implemented by WhisperSystems and (2) the potential exposure of user's metadata that emulating this implementation might ential. In particular we will seek to evaluate whether the very feature that makes Signal so useable (tying users' identities to their phone numbers and basing encrypted messaging off of keys associated with these phone numbers as their unique identifiers) renders it impossible to imagine a server implementation that is truly coercision resistant with respect to an attacker who wishes to construct a social network diagram of where@'s user base.
+
+Since this is not an area Signal has claimed to optimize around, we don't expect the implementation as written to meet all of our needs. But we hope that by diving into it, we can understand a bit more about how it works, and arrive at suitable evaluation criteria for what a modified approach might look like. In particular, we think that investigating the Noise Protocol Framework -- a generalization of some of the core protocols used in Signal (see links below) -- might prove fruitful.
+
+Here we go!!!
+
+
+# How Signal Works (High Level)
+
+## Security/Usability Properties
+
+* __deniability__
+  * through use of shared secrets (derrived from ephemeral keys) to authenticate message
+  * ie: Alice knows that a message signed by Bob comes from Bob, but cannot prove to an outside observer that it was not written by her and not Bob
+* __forward & backward secrecy__
+  * through double ratchet algorithm
+  * ie: if either Alice or Bob's keys are compromised at any point in time, they cannot be used to decrypt past or future messages, because the encryption scheme changes ("ratchets") with every message
+* __asynchronicity__
+  * through keyserver with buffer of prekeys
+  * ie: Alice leaves 100 copies of *half* of the key material necessary to generate a shared secret with her (called a "pre-key")on the server. Whenever Bob wants to send a message to Alice, he may request a pre-key from the server and use it along with his half of the key material to generate a shared secret to encrypt a message to Alice. Win: Alice doesn't need to be communicating with Bob for him to do this!
+* __usability__
+  * through eliminating need for key exchange
+  * ie: with PGP or other methods, users have to exchange keys beforehand on a safe channel. They don't tend to do this. And so encryption tools tend to not be used. (See "Why Jonny doesn't encrypt")
+
+## Possible Vulnerabilities
+
+* metadata about volume, time, and frequency of communications between users exposed to server (which could be compromised through attack or inspected/altered via state-level coercion)
+* messages transported over Google Cloud Messaging or Android Push Notifications (sender )
+
+## Questions
+
+__For now:__
+
+* Is it possible to implement a server for the Signal Protocol that is coercion resistant and provides adequate privacy guarantees for metadata?)
+* If not, is it possible to augment the Signal Protocol to provide adequate guarantees?
+* If not, do the usability wins from using Signal Protocol outweigh the privacy costs?
+* A lot of Signal's design considerations favor asynchronous messaging. Where@ doesn't necessarily need this, and in fact might perhaps be better served by a syncronous "fire and forget" model. Could we recover some security guauratnees by relaxing some of the constrains on asyncronicity? Do these constraints serve us?
+
+__For later:__
+
+* If we implement the Signal protocol, what interfaces are we responsible for implementing on the client? The server?
+* What "gotchas" should we be aware of when implementing these interfaces?
+
+
+# How Signal Works (high level)
+
+Alice and Bob wish to exchange secure, private messages via Signal.
+
+First Alice must register with the server. (Let's assume Bob has already registered.) To register, she must: (1) request a verification code from the server, (2) confirm the verification code, (3) publish N "pre-keys" to the server, (4) discover contacts in her contact list that are already registered with the server.
+
+To send a message to Bob for the first time (or after a disrupted session), Alice must (1) request a pre-key for Bob from the server, ...
+
+Possible vulnerabilities: Alice uses her phone number to register
+
+# How Signal Server Works (step-by-step)
+
+The entry point for all of the API calls listed below is [org.whispersystems.textsecuregcm.WhisperServerService](https://github.com/WhisperSystems/TextSecure-Server/blob/master/src/main/java/org/whispersystems/textsecuregcm/WhisperServerService.java), the controllers for the various endpoints can be found at [org.whispersystems.textsecuregcm.controllers](https://github.com/WhisperSystems/TextSecure-Server/tree/master/src/main/java/org/whispersystems/textsecuregcm/controllers).
+
+## Registration
+
+### Verification
+
+Alice requests a verification code from the TextSecureServer with this request:
+
+```
+GET /v1/accounts/{transport}/code/{number}
+```
+
+* `number` is Alice's "PTSN" (think of it as a global fully-qualified phone number)
+
+Alice confirms her code with this request:
+
+```
+PUT /v1/acccounts/code/{verification_code}
+Authorization: Basic {basic_auth}
+{
+  "signalingKey" : "{base64_encoded_52_byte_key}",
+  "supportsSms" : false,
+  "registrationId" : "{14-bit number}"
+}
+```
+
+__Definitions:__
+
+* `verification_code` is the code received in the last step
+* `basic_auth` are the authorization credentials the client would like to create.
+  * These are in the form of `Base64({number}:{password})` where `number` is the client's verified PSTN number and `password` is a randomly generated 16 byte ASCII string
+* the rest of the stuff is out of scope for this writeup! ;)
+
+__Observation about phone number persistence:__
+
+Upon asking for a verification code, the user's phone number is stored in the clear in the `Accounts` store.
+
+Execution path:
+
+* HTTP request handler calls [AccountController#createAccount](https://github.com/WhisperSystems/TextSecure-Server/blob/804d4320d757b8c57ffb1beb1f34328d24af4d0c/src/main/java/org/whispersystems/textsecuregcm/controllers/AccountController.java#L115)
+* which calls [PendingAccountsManager#store](https://github.com/WhisperSystems/TextSecure-Server/blob/804d4320d757b8c57ffb1beb1f34328d24af4d0c/src/main/java/org/whispersystems/textsecuregcm/storage/PendingAccountsManager.java#L37) on [line 137](https://github.com/WhisperSystems/TextSecure-Server/blob/804d4320d757b8c57ffb1beb1f34328d24af4d0c/src/main/java/org/whispersystems/textsecuregcm/controllers/AccountController.java#L137)
+* which calls [PendingAccounts#insert](https://github.com/WhisperSystems/TextSecure-Server/blob/804d4320d757b8c57ffb1beb1f34328d24af4d0c/src/main/java/org/whispersystems/textsecuregcm/storage/PendingAccounts.java#L27)
+* which inserts the original `number` string in the clear into a SQL table
+
+Upon submitting a verification code, the number is cleared from the `PendingAccounts` store and persisted to the `Accounts` store.
+
+Execution path:
+
+* HTTP request handler calls[AccountController#verifyAccount](https://github.com/WhisperSystems/TextSecure-Server/blob/804d4320d757b8c57ffb1beb1f34328d24af4d0c/src/main/java/org/whispersystems/textsecuregcm/controllers/AccountController.java#L154)
+* which calls the private method [#createAccount](https://github.com/WhisperSystems/TextSecure-Server/blob/804d4320d757b8c57ffb1beb1f34328d24af4d0c/src/main/java/org/whispersystems/textsecuregcm/controllers/AccountController.java#L313) on [line 179](https://github.com/WhisperSystems/TextSecure-Server/blob/804d4320d757b8c57ffb1beb1f34328d24af4d0c/src/main/java/org/whispersystems/textsecuregcm/controllers/AccountController.java#L179)
+* which calls [AccountsManager#create](https://github.com/WhisperSystems/TextSecure-Server/blob/804d4320d757b8c57ffb1beb1f34328d24af4d0c/src/main/java/org/whispersystems/textsecuregcm/storage/AccountsManager.java#L67) on [line 330](https://github.com/WhisperSystems/TextSecure-Server/blob/804d4320d757b8c57ffb1beb1f34328d24af4d0c/src/main/java/org/whispersystems/textsecuregcm/controllers/AccountController.java#L330)
+* which calls [Accounts#create](https://github.com/WhisperSystems/TextSecure-Server/blob/804d4320d757b8c57ffb1beb1f34328d24af4d0c/src/main/java/org/whispersystems/textsecuregcm/storage/Accounts.java#L89)
+* which calls [Accounts#insertStep](https://github.com/WhisperSystems/TextSecure-Server/blob/804d4320d757b8c57ffb1beb1f34328d24af4d0c/src/main/java/org/whispersystems/textsecuregcm/storage/Accounts.java#L56)
+* which inserts the `number` string in the clear into a SQL table
+
+__Questions:__
+
+Should we be worried about persisting users' phone numbers in the clear?
+
+On its own, the persistence observed above doesn't seem that damaging (besides providing an attacker with evidence of who has used the service). However, since users' phone numbers are (presumably) used below to retrieve pre-keys when other users seek to retrieve pre-keys for them, there appears to be an opening for an attacker who controls the server to connect users' phone numbers to each other.
+
+To wit: if an attacker who controls the server was able to tie Alice's phone number to an IP address (or other identifying characteristics about her request) at the verification step, then later, even though Alice doesn't provide her phone number when retrieving pre-keys for Bob (she instead provides Bob's phone number), if any identifying information is present in that request, then an attacker could infer that Alice is talking to Bob. Extrapolated over all of Alice's pre-key requests, an attacker could construct a social network diagram connecting Alice to everyone for whom she requests prekeys. This seems potentially quite troubling given the centrality of social network analysis to the surveilance and repression of social movements.
+
+
+### Registering with APN or GCM
+
+Assuming she wishes to use Android Push Notifications or Google Cloud Messaging as the transport layer for her messages to Bob, Alice registers her id on those services with either:
+
+```
+PUT /v1/accounts/apn/
+Authorization: Basic {basic_auth}
+{
+  apnRegistrationId: "{apn_registration_id}"
+}
+```
+or
+
+```
+PUT /v1/accounts/gcm/
+Authorization: Basic {basic_auth}
+{
+  gcmRegistrationId: "{gcm_registration_id}"
+}
+```
+* `basic_auth` are the credentials created in the first two steps
+
+
+__Definitions:__
+
+* `gcm` stands for Google Cloud Messaging, a topic-based push notification service that interoperates with both Android and iOS (see links section)
+* `apn` stands for Access Point Name, an interface between service providers and the internet, responsible for assigning an IP address to which push notifications can be sent (see links section)
+
+__Questions:__
+
+Need to research this more, but storing a unique identifier for Alice with a Google data store that will be used to route messages to her seems like a potentially quite bad idea? Granted: the messages will only appear to be coming from the Signal server, and not from their original sender, it still seems like an unnecessary expansion of the attack surface... Could we imagine a self-hosted alternative? Could it scale?
+
+## Registering Pre-keys (WIP)
+
+```
+PUT /v1/keys/
+Authorization: Basic {basic_auth}
+{
+  lastResortKey : {
+                   keyId: 0xFFFFFF
+                   publicKey: "{public_key}"
+                   identityKey: "{identity_key}"
+                  },
+   keys: [
+         {
+          keyId: {key_id},
+          publicKey: "{public_key}",
+          identityKey: "{identity_key}"
+         },
+         ...]
+}
+```
+* `public_key` is a randomly generated Curve25519 public key with a leading byte of 0x05 to indicate its type. This is a total of 33 bytes, base64 encoded without padding (no ==).
+* `identity_key` is a Curve25519 public key with a leading byte of 0x05 to indicate its type. This is a total of 33 bytes, base64 encoded without padding (no ==). Each client should have a single identity key generated at install time.
+* `key_id` each prekey has a unique 24bit identifier. The last resort key is always 0xFFFFFF.
+
+## Finding Contacts (WIP)
+
+```
+PUT /v1/directory/tokens
+Authorization: Basic {basic_auth}
+{
+  "contacts": [ "{token}", "{token}", ..., "{token}" ]
+}
+```
+
+* `token` is `Base64(SHA1(E164number)[0:10])` without Base64 padding.
+* `E164number` is another kind of fully-qualified phone number (see links at bottom)
+
+Returns:
+
+```
+{
+  contacts: [{token="{token}", relay="{relay}", supportsSms="true"},
+             {token="{token}"},
+             ...,
+             {token="tokenN", relay="{relay}"}]
+}
+```
+
+* `token` is Base64(SHA1(E164number)[0:10]) without Base64 padding.
+* `relay` is the name of a federated node which this contact is associated with.
+* `supportsSms` indicates that the contact supports the SMS transport.
+
+
+__Questions:__
+
+* What does the `[0:10]` notation mean?
+* What is a "federated node?"
+* What is the business logic for retrieving contacts from hashes of phone numbers?
+
+# Sending Messages (WIP)
+
+## Getting a pre-key (WIP)
+
+```
+GET /v1/keys/{number}/{device_id}?relay={relay}
+Authorization: Basic {basic_auth}
+```
+* `number` is the number of the recipient.
+* `device_id` is the device id of the recipient, or * for all devices.
+* `relay` (optional) is the federated relay the recipient is associated with. The relay param should only be included if the destination is at a federated node other than the sender.
+
+Returns:
+
+```
+{
+  "keys" : [
+    {
+      "deviceId": {device_id},
+      "keyId": {key_id},
+      "publicKey": "{public_key}",
+      "identityKey": "{public_key}"
+    },
+    ...
+  ]
+}
+```
+
+## Submitting A Message (WIP)
+
+```
+PUT /v1/messages/{destination_number}
+Authorization Basic {basic_auth}
+{
+  relay: "{relay}",
+  messages: [{
+               type: {type},
+               destinationDeviceId: {destination_device_id},
+               destinationRegistrationId: {destination_registration_id},
+               body: "{base64_encoded_message_body}", // Encrypted PushMessageContent
+               timestamp: "{time_sent_millis_since_epoc}"
+              },
+             ...,
+             ]
+}
+```
+
+* `destination_number` is the PSTN number of the message recipient.
+* `relay` (optional) is the relay the message recipient is registered with.
+* `type` is the type of message. Supported types are enumerated below.
+* `destination`_device_id is the target device the message corresponds to for the destination_number.
+* `body` is the Base64 encoded (without padding) and encrypted PushMessageContent (above).
+* `timestamp_sent_millis_since_epoch` is the timestamp of the message in millis since the epoch.
+
+
+## Double Ratchet (WIP)
+
+_(AG NOTE: This happens completely on the client, but is at worth at least glossing here, as the guarantees of forward secrecy, deniability, etc... are one of the main reasons why the Signal protocol is so attractive...)_
+
+
+# Random Notes...
+
+* What is the difference btw/ `libsignal-protocol` and `libsignal-service`?
+* How does client refresh list of prekeys?
+* How do I import all the dependencies into a Maven project in IntelliJ? :P
+
+* Assuming compromised server:
+  * can record of communication between Alice and Bob be reconstructed from info transmitted to server?
+  * if I can infer Alice is sending these requests b/c of IP address
+  * and I can discover Bob's phone number by inspecting memory or logs of server
+  * THEN: can i construct a history of contact between Alice and Bob, even if I can't inspect its contacts?
 
 # Links
 
@@ -45,128 +330,3 @@
 * [Dan Boneh's Coursera Crypto Course](https://www.coursera.org/learn/crypto/)
 * [Noise Protocol Framework](http://noiseprotocol.org/noise.html)
   (^-- made by Trevor Perrin, who designed Signal's double-ratchet algorithm)
-
-
-# How Signal Works (High Level)
-
-## Security/Usability Properties
-
-* __deniability__
-  * through use of shared secrets (derrived from ephemeral keys) to authenticate message
-  * ie: Alice knows that a message signed by Bob comes from Bob, but cannot prove to an outside observer that it was not written by her and not Bob
-* __forward & backward secrecy__
-  * through double ratchet algorithm
-  * ie: if either Alice or Bob's keys are compromised at any point in time, they cannot be used to decrypt past or future messages, because the encryption scheme changes ("ratchets") with every message
-* __asynchronicity__
-  * through keyserver with buffer of prekeys
-  * ie: Alice leaves 100 copies of *half* of the key material necessary to generate a shared secret with her (called a "pre-key")on the server. Whenever Bob wants to send a message to Alice, he may request a pre-key from the server and use it along with his half of the key material to generate a shared secret to encrypt a message to Alice. Win: Alice doesn't need to be communicating with Bob for him to do this!
-* __usability__
-  * through eliminating need for key exchange
-  * ie: with PGP or other methods, users have to exchange keys beforehand on a safe channel. They don't tend to do this. And so encryption tools tend to not be used. (See "Why Jonny doesn't encrypt")
-
-## Possible Vulnerabilities
-
-* metadata about volume, time, and frequency of communications between users exposed to server (which could be compromised through attack or inspected/altered via state-level coercion)
-* messages transported over Google Cloud Messaging or Android Push Notifications (sender )
-
-## Questions
-
-__For now:__
-
-* Is it possible to implement a server for the Signal Protocol that is coercion resistant and provides adequate privacy guarantees for metadata?)
-* If not, is it possible to augment the Signal Protocol to provide adequate guarantees?
-* If not, do the usability wins from using Signal Protocol outweigh the privacy costs?
-* A lot of Signal's design considerations favor asynchronous messaging. Where@ doesn't necessarily need this, and in fact might perhaps be better served by a syncronous "fire and forget" model. Could we recover some security guauratnees by relaxing some of the constrains on asyncronicity? Do these constraints serve us?
-
-__For later:__
-
-* If we implement the Signal protocol, what interfaces are we responsible for implementing on the client? The server?
-* What "gotchas" should we be aware of when implementing these interfaces?
-
-
-# How Signal Works (step-by-step)
-
-Alice and Bob wish to exchange secure, private messages via Signal.
-
-First Alice must register with the server. (Let's assume Bob has already registered.) To register, she must: (1) request a verification code from the server, (2) confirm the verification code, (3) publish 100 "pre-keys" to the server, (4) discover contacts registered with the server.
-
-Possible vulnerabilities: Alice uses her phone number to register
-
-To send a message to Bob for the first time (or after a disrupted session), Alice must (1) request a pre-key for Bob from the server, ...
-
-
-## Registration
-
-### Verification
-
-Alice requests a verification code from the TextSecureServer with this request:
-
-```
-GET /v1/accounts/{transport}/code/{number}
-```
-
-* `number` is Alice's  (think of it as a fully-qualified phone number)
-* CONCERN: an attacker controlling the server could combine this with Alice's IP address to gain knowledge of the identity of future requests coming from this IP address
-
-Alice confirms her code with this request:
-
-```
-PUT /v1/acccounts/code/{verification_code}
-Authorization: Basic {basic_auth}
-{
-  "signalingKey" : "{base64_encoded_52_byte_key}",
-  "supportsSms" : false,
-  "registrationId" : "{14-bit number}"
-}
-```
-
-* `verification_code` is the code received in the last step
-* `basic_auth` are the authorization credentials the client would like to create. These are in the form of `Base64({number}:{password})`, where `number` is the client's verified PSTN number and `password` is a randomly generated 16 byte ASCII string
-* the rest of the stuff is out of scope for this writeup! ;)
-
-### Registering with APN or GCM
-
-Assuming she wishes to use Android Push Notifications or Google Cloud Messaging as the transport layer for her messages to Bob, Alice registers her id on those services with either:
-
-```
-PUT /v1/accounts/apn/
-Authorization: Basic {basic_auth}
-{
-  apnRegistrationId: "{apn_registration_id}"
-}
-```
-or
-
-```
-PUT /v1/accounts/gcm/
-Authorization: Basic {basic_auth}
-{
-  gcmRegistrationId: "{gcm_registration_id}"
-}
-```
-* `basic_auth` are the credentials created in the first two steps
-
-
-
-* where a "pre-key" is half of the material needed to negotiate a shared secret through Diffie-Hellman key exchange
-* Alice sends a message to Bob:
-  * Alice sends
-
-
-
-# Notes...
-
-* What is the difference btw/ `libsignal-protocol` and `libsignal-service`?
-* Both server API  and both `libsignal` libraries call for
-
-* Server: Alice trying to talk to Bob
-  * must transmit `number` * `device_id` to retrieve pre-keys for Bob (where number is PSTN)
-  * must transmit `destination_number`, `destination_device_id` and `destination_registration_id` to send a message
-
-* Assuming compromised server:
-  * can record of communication between Alice and Bob be reconstructed from info transmitted to server?
-  * if I can infer Alice is sending these requests b/c of IP address
-  * and I can discover Bob's phone number by inspecting memory or logs of server
-  * THEN: can i construct a history of contact between Alice and Bob, even if I can't inspect its contacts?
-
-* How does client refresh list of prekeys?
