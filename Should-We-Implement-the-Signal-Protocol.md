@@ -29,7 +29,7 @@ Here we go!!!
 ## Possible Vulnerabilities
 
 * metadata about volume, time, and frequency of communications between users exposed to server (which could be compromised through attack or inspected/altered via state-level coercion)
-* messages transported over Google Cloud Messaging or Android Push Notifications (sender )
+* messages transported over Google Cloud Messaging or APN (what is "APN" exactly)?
 
 ## Questions
 
