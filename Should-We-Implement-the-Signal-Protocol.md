@@ -1,3 +1,5 @@
+# Should Where@ Use the Signal Protocol
+
 # Motivation
 
 Signal is famously user-friendly and has great legibility as an end-to-end encrypted service. __But__ it uses a server layer to mediate both key negotiation and message dispatch. Where@ has gone to great lengths in its design to avoid having a server to protect against state-level actors whom we assume could either (1) compromise it or (2) compel us to hand over information mantained on it without telling anyone.
@@ -50,11 +52,15 @@ __For later:__
 
 Alice and Bob wish to exchange secure, private messages via Signal.
 
-First Alice must register with the server. (Let's assume Bob has already registered.) To register, she must: (1) request a verification code from the server, (2) confirm the verification code, (3) publish N "pre-keys" to the server, (4) discover contacts in her contact list that are already registered with the server.
+First Alice must register with the server. (Let's assume Bob has already registered.) To register, she must: (1) request a verification code from the server, (2) confirm the verification code, (3) publish N "pre-keys" to the server (by convention N=100), (4) discover contacts in her contact list that are already registered with the server.
 
-To send a message to Bob for the first time (or after a disrupted session), Alice must (1) request a pre-key for Bob from the server, ...
+To send a message to Bob for the first time (or after a disrupted session), Alice must (1) request a pre-key for Bob from the server. Then she (2) uses this pre-key along with her own set of key material to negotiate a shared secret to use to encrypt messages to Bob, and for him to use to decrypt them. That negotiation is complicated, but is roughly akin to a Diffie Helman key exchange (see links below). Finally, she (3) submits the encrypted message to the TextSecure server, which uses Bob's phone number to retrieve a unique identifier with a push-notification service (either GCM or APN -- see links) and relay the message directly to Bob's phone as a push notification.
 
-Possible vulnerabilities: Alice uses her phone number to register
+Every subsequent time that Alice sends a message to or receives a message from Bob, they will agree to a new shared secret to use to encrypt/decrypt subsequent messages. This is accomplished by the "double ratchet" algorithm at the heart of the Signal Protocol (see links for details).
+
+There are a lot of intricate cryptographic operations at play in the message-sending step, but they all happen at the client layer, and so are outside the scope of this analysis, which concerns whether the necessity of a server for key management and message routing is a dealbreaker. As far as we are concerned: a blob of gibberish shows up as a message and the server faithfully relays it to Bob, based on his phone number.
+
+The primary causes for concern are (1) the use of any unique ID for Bob, (2) the fact that this ID is his phone number, and (3) the fact that services like Google Cloud Messenger are used as the transport layer for actually sending the push notifications.
 
 # How Signal Server Works (step-by-step)
 
@@ -115,11 +121,13 @@ Execution path:
 
 __Questions:__
 
-Should we be worried about persisting users' phone numbers in the clear?
+* Should we be worried about persisting users' phone numbers in the clear?
 
 On its own, the persistence observed above doesn't seem that damaging (besides providing an attacker with evidence of who has used the service). However, since users' phone numbers are (presumably) used below to retrieve pre-keys when other users seek to retrieve pre-keys for them, there appears to be an opening for an attacker who controls the server to connect users' phone numbers to each other.
 
 To wit: if an attacker who controls the server was able to tie Alice's phone number to an IP address (or other identifying characteristics about her request) at the verification step, then later, even though Alice doesn't provide her phone number when retrieving pre-keys for Bob (she instead provides Bob's phone number), if any identifying information is present in that request, then an attacker could infer that Alice is talking to Bob. Extrapolated over all of Alice's pre-key requests, an attacker could construct a social network diagram connecting Alice to everyone for whom she requests prekeys. This seems potentially quite troubling given the centrality of social network analysis to the surveilance and repression of social movements.
+
+* Would using Tor buy us any extended security guarantees? Would it merit the performance hit?
 
 
 ### Registering with APN or GCM
@@ -148,11 +156,13 @@ Authorization: Basic {basic_auth}
 __Definitions:__
 
 * `gcm` stands for Google Cloud Messaging, a topic-based push notification service that interoperates with both Android and iOS (see links section)
-* `apn` stands for Access Point Name, an interface between service providers and the internet, responsible for assigning an IP address to which push notifications can be sent (see links section)
+* `apn` stands for Access Point Name (i think???), an interface between service providers and the internet, responsible for assigning an IP address to which push notifications can be sent (see links section)
 
 __Questions:__
 
 Need to research this more, but storing a unique identifier for Alice with a Google data store that will be used to route messages to her seems like a potentially quite bad idea? Granted: the messages will only appear to be coming from the Signal server, and not from their original sender, it still seems like an unnecessary expansion of the attack surface... Could we imagine a self-hosted alternative? Could it scale?
+
+Would the original dumb websocket relay server suffice? Perhaps with geographic partitioning? Perhaps we could have one server cluster that handled pre-key registration and one that handled message routing?
 
 ## Registering Pre-keys (WIP)
 
