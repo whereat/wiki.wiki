@@ -1,4 +1,4 @@
-# Should Where@ Use the Signal Protocol
+# Motivation
 
 Signal is famously user-friendly and has great legibility as an end-to-end encrypted service. __But__ it uses a server layer to mediate both key negotiation and message dispatch. Where@ has gone to great lengths in its design to avoid having a server to protect against state-level actors whom we assume could either (1) compromise it or (2) compel us to hand over information mantained on it without telling anyone.
 
