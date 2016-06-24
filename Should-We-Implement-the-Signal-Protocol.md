@@ -62,7 +62,7 @@ The primary causes for concern are (1) the use of any unique ID for Bob, (2) the
 
 # How Signal Server Works (step-by-step)
 
-The entry point for all of the API calls listed below is [org.whispersystems.textsecuregcm.WhisperServerService](https://github.com/WhisperSystems/TextSecure-Server/blob/master/src/main/java/org/whispersystems/textsecuregcm/WhisperServerService.java), the controllers for the various endpoints can be found at [org.whispersystems.textsecuregcm.controllers](https://github.com/WhisperSystems/TextSecure-Server/tree/master/src/main/java/org/whispersystems/textsecuregcm/controllers).
+The entry point for all of the API calls listed below is [org.whispersystems.textsecuregcm.WhisperServerService](https://github.com/WhisperSystems/TextSecure-Server/blob/master/src/main/java/org/whispersystems/textsecuregcm/WhisperServerService.java). The controllers for the various endpoints can be found at [org.whispersystems.textsecuregcm.controllers](https://github.com/WhisperSystems/TextSecure-Server/tree/master/src/main/java/org/whispersystems/textsecuregcm/controllers). The persistence layer is at [org.whispersystems.textsecuregcm.storage](https://github.com/WhisperSystems/TextSecure-Server/tree/master/src/main/java/org/whispersystems/textsecuregcm/storage)
 
 ## Registration
 
