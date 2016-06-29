@@ -6,8 +6,7 @@ The purpose of this page is to collaboratively evaluate the trade-off between (1
 
 Since this is not an area Signal has claimed to optimize around, we don't expect the implementation as written to meet all of our needs. But we hope that by diving into it, we can understand a bit more about how it works, and arrive at suitable evaluation criteria for what a modified approach might look like. In particular, we think that investigating the Noise Protocol Framework -- a generalization of some of the core protocols used in Signal (see links below) -- might prove fruitful.
 
-Here we go!!!
-
+Here
 
 # How Signal Works (High Level)
 
@@ -97,7 +96,7 @@ __Definitions:__
 
 __Observation about phone number persistence:__
 
-Upon asking for a verification code, the user's phone number is stored in the clear in the `Accounts` store.
+Upon requesting a verification code, the user's phone number is stored in plaintext in the `Accounts` store.
 
 Execution path:
 
@@ -106,7 +105,7 @@ Execution path:
 * which calls [PendingAccounts#insert](https://github.com/WhisperSystems/TextSecure-Server/blob/804d4320d757b8c57ffb1beb1f34328d24af4d0c/src/main/java/org/whispersystems/textsecuregcm/storage/PendingAccounts.java#L27)
 * which inserts the original `number` string in the clear into a SQL table
 
-Upon submitting a verification code, the number is cleared from the `PendingAccounts` store and persisted to the `Accounts` store.
+Upon confirming a verification code, the number is cleared from the `PendingAccounts` store and persisted to the `Accounts` store.
 
 Execution path:
 
@@ -119,18 +118,21 @@ Execution path:
 
 __Questions:__
 
-* Should we be worried about persisting users' phone numbers in the clear?
+* Should we be worried about persisting users' phone numbers in plaintext?
 
-On its own, the persistence observed above doesn't seem that damaging (besides providing an attacker with evidence of who has used the service). However, since users' phone numbers are (presumably) used below to retrieve pre-keys when other users seek to retrieve pre-keys for them, there appears to be an opening for an attacker who controls the server to connect users' phone numbers to each other.
+On its own, the persistence observed above doesn't seem that damaging (besides providing an attacker who controls the server with evidence of who has used the service). However, since users' phone numbers are (presumably) used below to retrieve pre-keys when other users seek to retrieve pre-keys for them, there appears to be an opening for an attacker who controls the server to connect users' phone numbers to each other.
 
-To wit: if an attacker who controls the server was able to tie Alice's phone number to an IP address (or other identifying characteristics about her request) at the verification step, then later, even though Alice doesn't provide her phone number when retrieving pre-keys for Bob (she instead provides Bob's phone number), if any identifying information is present in that request, then an attacker could infer that Alice is talking to Bob. Extrapolated over all of Alice's pre-key requests, an attacker could construct a social network diagram connecting Alice to everyone for whom she requests prekeys. This seems potentially quite troubling given the centrality of social network analysis to the surveilance and repression of social movements.
+To wit: if an attacker who controls the server was able to tie Alice's phone number to an IP address (or other identifying characteristics about her request) at the verification step, then later, even though Alice doesn't provide her phone number when retrieving a pre-key for Bob (she only provides Bob's phone number), if any identifying information is present in that request (for example Alice's IP address), then an attacker could infer that Alice is talking to Bob, even if the contents of their communication remain confidential.
 
-* Would using Tor buy us any extended security guarantees? Would it merit the performance hit?
+Extrapolated over all of Alice's pre-key requests, an attacker could construct a social network diagram connecting Alice to everyone for whom she requests prekeys, likewise for Bob, and so-on for all users of the service. This seems potentially quite troubling given the centrality of social network analysis to the surveilance and repression of social movements.
 
+* Would using Tor buy us any extended guarantees for protection of metadata? For example, by obscuring Alice's IP address when she requests a pre-key for Bob? Would it merit the performance hit?
+
+* Perhaps I'm missing something about the security of the persistence layer? [This is the Database Accessor Object for Accounts](https://github.com/WhisperSystems/TextSecure-Server/blob/804d4320d757b8c57ffb1beb1f34328d24af4d0c/src/main/java/org/whispersystems/textsecuregcm/storage/Accounts.java#L21-L33). It uses [JDBI](http://jdbi.org/), which doesn't seem to provide any special security guarantees (Unlike SQLCipher, for example). We can imagine the DB to be password restricted to an admin account owned by the process running the application, but this hardly seems coercion-resistant, no?
 
 ### Registering with APN or GCM
 
-Assuming she wishes to use Android Push Notifications or Google Cloud Messaging as the transport layer for her messages to Bob, Alice registers her id on those services with either:
+Assuming she wishes to use push notifications as the transport layer for her messages to Bob, Alice registers her id on those services with either:
 
 ```
 PUT /v1/accounts/apn/
@@ -148,13 +150,16 @@ Authorization: Basic {basic_auth}
   gcmRegistrationId: "{gcm_registration_id}"
 }
 ```
-* `basic_auth` are the credentials created in the first two steps
-
 
 __Definitions:__
 
 * `gcm` stands for Google Cloud Messaging, a topic-based push notification service that interoperates with both Android and iOS (see links section)
-* `apn` stands for Access Point Name (i think???), an interface between service providers and the internet, responsible for assigning an IP address to which push notifications can be sent (see links section)
+* `apn` stands for Access Point Name (i think???), an interface between service providers and the internet, responsible for assigning an IP address to which push notifications can be sent (see links section). BUT HOW??? (Not at all clear from either Signal documentation or source code -- which refers to APN as a "fallback")
+* `basic_auth` are the credentials created in the first two steps (hash of phone # w/ random #)
+
+__Observations:__
+
+
 
 __Questions:__
 
