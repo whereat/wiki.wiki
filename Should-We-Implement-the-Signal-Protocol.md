@@ -253,6 +253,33 @@ Returns:
 }
 ```
 
+__Observations:__
+
+* This endpoint consumes a sender (Alice)'s authorization token and a target recipient (Bob)'s phone number (in PTSN format). Given that Alice's authorization token will be constant across every request, an attacker controlling the server could observe all contacts for whome Alice requests pre-keys, thus constructing a graph of her social network, and, by extension a social network graph of all of Alice's users.
+
+* To my (Austin's) understanding, this endpoint is only used to initiate key material for a messaging session between Alice and Bob, and not to generate keys for each message within an established session. If that understanding is correct, the endpoint would only ever be used the first time Alice talks to Bob, or when she wishes to talk to  him again after losing a connection. As such, an attacker controlling the server could not gain information as to the volume and frequency of contacts between various users by observing this endpoint.
+
+* All of the observervations above assume an attacker controlling the server. If we assume an observer actively observing traffic, but without access to the server, this endpoint appears to adequately protect metadata, assuming the HTTP transport layer uses a TLS connection properly secured with HTTP public key pinning.
+
+* Out of scope for this analysis, but for the curious (like me!(Austin)) the execution flow for retrieving pre-keys (assuming no "federated client manager" -- what is that?) is as follows:
+  * API endpoint triggered with call to `KeysControllerV1#getDeviceKey` (KeysControllerV1 line 81)
+  * registerd pre-keys for Bob retrieved with call to `KeysController#getLocalKeys` (KeysControllerV1 line 96). this method does a LOT of stuff, including:
+    * __Bob's phone number is used to retrieve his Account record from the DB__ with a call to `AccountsManager#get` (KeysController line 74)
+      * Bob's `Account` record has fields for `devices` (a `HashSet<Device>`), `identityKey` (a `String`), and `authenticatedDevice` (a `Device`)
+      * The `Device` object has a TON of fields, including `gcmId`, `apnId`, `regisrationId`, etc... Ie: all the identifying information necessary to identify Bob's physical device and contact it through service providers is stored in this `Device` object (see `textsecuregcm.util.Util.Device` for more details)
+    * Bob's registered prekeys are retrieved with a call to `Keys#get` using either his phone number (if all devices requested in API call) or his phone number and device id (if a device specified in API call) -- (KeysController line 82 or 95 depending if all devices or specific device requested, respectively)
+      * both calls return an `Optional<List<KeyRecord>>`
+      * `KeyRecord` is an object with String and long fields for `id`, `number`, `deviceId`, `keyId` and `publicKey` (a superset of the fields that will be returned by the ultimate HTTP response)
+      * :. depending on whether the request specified all or one device, a list of many`KeyRecord` objects will be returned (or null, if none present)
+      * finally: prekeys are wrapped in a `TargetKeys` object with `Account` and `Optional<List<KeyRecord>>>` fields and returned (line 83 or line 96)
+  *
+
+__Questions:__
+
+* Is it concerning that given any user's phone number and control of the server, I can retrieve all of the information necessary to identify them in Google Cloud Services by retrieving the `Device` object associated with their `Account`?
+
+
+
 ## Submitting A Message (WIP)
 
 ```
