@@ -8,7 +8,7 @@ Since this is not an area Signal has claimed to optimize around, we don't expect
 
 Here
 
-# How Signal Works (High Level)
+# Signal Overview
 
 ## Security/Usability Properties
 
