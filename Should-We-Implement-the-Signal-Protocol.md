@@ -6,7 +6,6 @@ The purpose of this page is to collaboratively evaluate the trade-off between (1
 
 Since this is not an area Signal has claimed to optimize around, we don't expect the implementation as written to meet all of our needs. But we hope that by diving into it, we can understand a bit more about how it works, and arrive at suitable evaluation criteria for what a modified approach might look like. In particular, we think that investigating the Noise Protocol Framework -- a generalization of some of the core protocols used in Signal (see links below) -- might prove fruitful.
 
-Here
 
 # Signal Overview
 
