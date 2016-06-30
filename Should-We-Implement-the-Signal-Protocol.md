@@ -1,12 +1,29 @@
 # Table of Contents
 
-* [Motivation]('#motivation')
+* [Motivation](#motivation)
 * [Findings](#findings)
-
+* [Hypothesis](#hypothesis)
+* [Signal Overview](#signal-overview)
+  * [Security/Usability Properties](#securityusability-properties)
+  * [Possible Vulnerabilities](#possible-vulnerabilities)
+  * [Questions](#questions)
+* [Server Mechanics (Summary)](#server-mechanics-summary)
+* [Server Mechanics (Analysis)](#server-mechanics-analysis)
+  * [Registration](#registration)
+    * [Verification](#verification)
+    * [Registering for Push Notifications](#registering-for-push-notifications)
+    * [Publishing Prekeys](#publishing-prekeys)
+    * [Finding Contacts](#finding-contacts)
+  * [Sending Messages](#sending-messages)
+    * [Getting a Pre-key](#getting-a-prekey)
+    * [Routing a Message](#routing-a-message)
+    * [Negotiating New Keys](#negotiating-new-keys)
+  * [Random Questions](#random-questions)
+* [Links](#links)
 
 # Motivation
 
-Signal is famously user-friendly and has great legibility as an end-to-end encrypted service. __But__ it uses a server layer to mediate both key negotiation and message dispatch. Where@ has gone to [great lengths]() in its [design]() to avoid having a server to protect against state-level actors whom we assume could either (1) compromise it or (2) compel us to hand over information mantained on it without telling anyone.
+Signal is famously user-friendly and has great legibility as an end-to-end encrypted service. __But__ it uses a server layer to mediate both key negotiation and message dispatch. Where@ has gone to in its [threat-modeling](https://whereat.io/2016/06/29/threat-model-highlights/) and [design](https://docs.google.com/presentation/d/1BBFCQA0FindJi6jEsZVZ9wqFahufrhBZNVGhG1TjRPM/edit?usp=sharing) to avoid having a server to protect against state-level actors whom we assume could either (1) compromise it or (2) compel us to [hand over](https://en.wikipedia.org/wiki/National_security_letter) information mantained on it without telling anyone.
 
 The purpose of this page is to collaboratively evaluate the trade-off between (1) usability and impecable security for the *contents* of communications offered by the Signal protocol as implemented by WhisperSystems and (2) the potential exposure of user's metadata that emulating this implementation might ential. In particular we will seek to evaluate whether the very feature that makes Signal so useable (tying users' identities to their phone numbers and basing encrypted messaging off of keys associated with these phone numbers as their unique identifiers) renders it impossible to imagine a server implementation that is truly coercision resistant with respect to an attacker who wishes to construct a social network diagram of where@'s user base.
 
@@ -82,7 +99,7 @@ __For later:__
 * What "gotchas" should we be aware of when implementing these interfaces?
 
 
-# How Signal Works (high level)
+# Server Mechanics (Summary)
 
 Alice and Bob wish to exchange secure, private messages via Signal.
 
@@ -94,9 +111,17 @@ Every subsequent time that Alice sends a message to or receives a message from B
 
 Thus, while there are a lot of intricate cryptographic operations at play in the message-sending step(s), they are centered at the client layer, and so are outside the scope of this analysis, which concerns whether the necessity of a server for key management and message routing is a dealbreaker. As far as we are concerned: a blob of gibberish shows up as a message and the server faithfully relays it to Bob. We trust that Signal's confidentiality guarantees for the contents of this message hold. Again, our primary cause for concern her is not the *content* of messages between Alice and Bob, but rather the record that may be observed or inferred about the time, frequency, and volume of their those messages.
 
-# How Signal Server Works (step-by-step)
+# Server Mechanics (analysis)
 
-The entry point for all of the API calls listed below is [org.whispersystems.textsecuregcm.WhisperServerService](https://github.com/WhisperSystems/TextSecure-Server/blob/master/src/main/java/org/whispersystems/textsecuregcm/WhisperServerService.java). The controllers for the various endpoints can be found at [org.whispersystems.textsecuregcm.controllers](https://github.com/WhisperSystems/TextSecure-Server/tree/master/src/main/java/org/whispersystems/textsecuregcm/controllers). The persistence layer is at [org.whispersystems.textsecuregcm.storage](https://github.com/WhisperSystems/TextSecure-Server/tree/master/src/main/java/org/whispersystems/textsecuregcm/storage)
+## Links to Source Code
+
+All of the code analyzed below was found at the [WhisperSystems/TextSecure-Server](https://github.com/WhisperSystems/TextSecure-Server) github repo, master branch, commit 48888be, accessed on 06-29-2016.
+
+Starting from the path `org.openwhsipersystems`:
+
+* The entry point for all of the API calls listed below is: [textsecuregcm.WhisperServerService](https://github.com/WhisperSystems/TextSecure-Server/blob/master/src/main/java/org/whispersystems/textsecuregcm/WhisperServerService.java).
+* The controllers for the various endpoints can be found at [textsecuregcm.controllers](https://github.com/WhisperSystems/TextSecure-Server/tree/master/src/main/java/org/whispersystems/textsecuregcm/controllers).
+* The persistence layer is at [textsecuregcm.storage](https://github.com/WhisperSystems/TextSecure-Server/tree/master/src/main/java/org/whispersystems/textsecuregcm/storage)
 
 ## Registration
 
@@ -150,29 +175,29 @@ For example, by obscuring Alice's IP address when she requests a pre-key for Bob
 
 __(3) Perhaps I'm missing something about the security of the persistence layer?__
 
-[This is the Database Accessor Object for Accounts](https://github.com/WhisperSystems/TextSecure-Server/blob/804d4320d757b8c57ffb1beb1f34328d24af4d0c/src/main/java/org/whispersystems/textsecuregcm/storage/Accounts.java#L21-L33). It uses [JDBI](http://jdbi.org/), which doesn't seem to provide any special security guarantees (Unlike SQLCipher, for example). We can imagine the DB to be password restricted to an admin account owned by the process running the application, but this hardly seems coercion-resistant, no?
+[This is the Database Accessor Object for Accounts](https://github.com/WhisperSystems/TextSecure-Server/blob/48888be408c9fe5932051fa94a457ec61c7b13f9/src/main/java/org/whispersystems/textsecuregcm/storage/Accounts.java#L21-L33). It uses [JDBI](http://jdbi.org/), which doesn't seem to provide any special security guarantees (Unlike SQLCipher, for example). We can imagine the DB to be password restricted to an admin account owned by the process running the application, but this hardly seems coercion-resistant, no?
 
 
 #### Execution paths:
 
 For `PendingAccounts` DB write:
 
-* HTTP request handler calls [AccountController#createAccount](https://github.com/WhisperSystems/TextSecure-Server/blob/804d4320d757b8c57ffb1beb1f34328d24af4d0c/src/main/java/org/whispersystems/textsecuregcm/controllers/AccountController.java#L115)
-* which calls [PendingAccountsManager#store](https://github.com/WhisperSystems/TextSecure-Server/blob/804d4320d757b8c57ffb1beb1f34328d24af4d0c/src/main/java/org/whispersystems/textsecuregcm/storage/PendingAccountsManager.java#L37) on [line 137](https://github.com/WhisperSystems/TextSecure-Server/blob/804d4320d757b8c57ffb1beb1f34328d24af4d0c/src/main/java/org/whispersystems/textsecuregcm/controllers/AccountController.java#L137)
-* which calls [PendingAccounts#insert](https://github.com/WhisperSystems/TextSecure-Server/blob/804d4320d757b8c57ffb1beb1f34328d24af4d0c/src/main/java/org/whispersystems/textsecuregcm/storage/PendingAccounts.java#L27)
+* HTTP request handler calls [AccountController#createAccount](https://github.com/WhisperSystems/TextSecure-Server/blob/48888be408c9fe5932051fa94a457ec61c7b13f9/src/main/java/org/whispersystems/textsecuregcm/controllers/AccountController.java#L115)
+* which calls [PendingAccountsManager#store](https://github.com/WhisperSystems/TextSecure-Server/blob/48888be408c9fe5932051fa94a457ec61c7b13f9/src/main/java/org/whispersystems/textsecuregcm/storage/PendingAccountsManager.java#L37) on [line 137](https://github.com/WhisperSystems/TextSecure-Server/blob/48888be408c9fe5932051fa94a457ec61c7b13f9/src/main/java/org/whispersystems/textsecuregcm/controllers/AccountController.java#L137)
+* which calls [PendingAccounts#insert](https://github.com/WhisperSystems/TextSecure-Server/blob/48888be408c9fe5932051fa94a457ec61c7b13f9/src/main/java/org/whispersystems/textsecuregcm/storage/PendingAccounts.java#L27)
 * which inserts the original `number` string in the clear into a SQL table
 
 For `Accounts` DB write:
 
-* HTTP request handler calls[AccountController#verifyAccount](https://github.com/WhisperSystems/TextSecure-Server/blob/804d4320d757b8c57ffb1beb1f34328d24af4d0c/src/main/java/org/whispersystems/textsecuregcm/controllers/AccountController.java#L154)
-* which calls the private method [#createAccount](https://github.com/WhisperSystems/TextSecure-Server/blob/804d4320d757b8c57ffb1beb1f34328d24af4d0c/src/main/java/org/whispersystems/textsecuregcm/controllers/AccountController.java#L313) on [line 179](https://github.com/WhisperSystems/TextSecure-Server/blob/804d4320d757b8c57ffb1beb1f34328d24af4d0c/src/main/java/org/whispersystems/textsecuregcm/controllers/AccountController.java#L179)
-* which calls [AccountsManager#create](https://github.com/WhisperSystems/TextSecure-Server/blob/804d4320d757b8c57ffb1beb1f34328d24af4d0c/src/main/java/org/whispersystems/textsecuregcm/storage/AccountsManager.java#L67) on [line 330](https://github.com/WhisperSystems/TextSecure-Server/blob/804d4320d757b8c57ffb1beb1f34328d24af4d0c/src/main/java/org/whispersystems/textsecuregcm/controllers/AccountController.java#L330)
-* which calls [Accounts#create](https://github.com/WhisperSystems/TextSecure-Server/blob/804d4320d757b8c57ffb1beb1f34328d24af4d0c/src/main/java/org/whispersystems/textsecuregcm/storage/Accounts.java#L89)
-* which calls [Accounts#insertStep](https://github.com/WhisperSystems/TextSecure-Server/blob/804d4320d757b8c57ffb1beb1f34328d24af4d0c/src/main/java/org/whispersystems/textsecuregcm/storage/Accounts.java#L56)
+* HTTP request handler calls[AccountController#verifyAccount](https://github.com/WhisperSystems/TextSecure-Server/blob/48888be408c9fe5932051fa94a457ec61c7b13f9/src/main/java/org/whispersystems/textsecuregcm/controllers/AccountController.java#L154)
+* which calls the private method [#createAccount](https://github.com/WhisperSystems/TextSecure-Server/blob/48888be408c9fe5932051fa94a457ec61c7b13f9/src/main/java/org/whispersystems/textsecuregcm/controllers/AccountController.java#L313) on [line 179](https://github.com/WhisperSystems/TextSecure-Server/blob/48888be408c9fe5932051fa94a457ec61c7b13f9/src/main/java/org/whispersystems/textsecuregcm/controllers/AccountController.java#L179)
+* which calls [AccountsManager#create](https://github.com/WhisperSystems/TextSecure-Server/blob/48888be408c9fe5932051fa94a457ec61c7b13f9/src/main/java/org/whispersystems/textsecuregcm/storage/AccountsManager.java#L67) on [line 330](https://github.com/WhisperSystems/TextSecure-Server/blob/48888be408c9fe5932051fa94a457ec61c7b13f9/src/main/java/org/whispersystems/textsecuregcm/controllers/AccountController.java#L330)
+* which calls [Accounts#create](https://github.com/WhisperSystems/TextSecure-Server/blob/48888be408c9fe5932051fa94a457ec61c7b13f9/src/main/java/org/whispersystems/textsecuregcm/storage/Accounts.java#L89)
+* which calls [Accounts#insertStep](https://github.com/WhisperSystems/TextSecure-Server/blob/48888be408c9fe5932051fa94a457ec61c7b13f9/src/main/java/org/whispersystems/textsecuregcm/storage/Accounts.java#L56)
 * which inserts the `number` string in the clear into a SQL table
 
 
-### Registering with APN or GCM
+### Registering for Push Notifications
 
 Assuming she wishes to use push notifications as the transport layer for her messages to Bob, Alice registers her id on those services with either:
 
@@ -212,7 +237,7 @@ Authorization: Basic {basic_auth}
   * what would an attacker have to compromise in order to correlate messages published for these id's to consume with the HTTP request that published them?
 
 
-### Registering Pre-keys (WIP)
+### Publishing Pre-keys
 
 ```
 PUT /v1/keys/
@@ -232,11 +257,33 @@ Authorization: Basic {basic_auth}
          ...]
 }
 ```
+
+Returns 200 if registration worked, error codes otherwise;
+
+### Definitions
+
 * `public_key` is a randomly generated Curve25519 public key with a leading byte of 0x05 to indicate its type. This is a total of 33 bytes, base64 encoded without padding (no ==).
 * `identity_key` is a Curve25519 public key with a leading byte of 0x05 to indicate its type. This is a total of 33 bytes, base64 encoded without padding (no ==). Each client should have a single identity key generated at install time.
 * `key_id` each prekey has a unique 24bit identifier. The last resort key is always 0xFFFFFF.
 
-### Finding Contacts (WIP)
+### Observations
+
+* Alice generates 100 prekeys, then submits them to the server, which stores them in a SQL database, where they are retrievable by her phone number by Bob or other users who want to message her
+* The `lastResortKey` is used to generate a baseline identity for the series of prekeys that Alice will generate (TODO: improve upon this hand-wave!)
+
+### Questions
+
+* How exactly are the pre-keys generated on the client?
+* What is the difference between the `publicKey` and `identityKey` fields?
+* What is the precise purpose of a `lastResortKey`?
+
+### Execution Path
+
+* `KeysControllerV1#setkeys` calls `Keys#store` which performs a batch SQL insert of all the prekeys submitted to the server for a given account
+* subsequent calls to `Keys#get` retrieve prekeys from the DB using a user's phone number as the lookup key
+
+
+### Finding Contacts
 
 ```
 PUT /v1/directory/tokens
@@ -266,7 +313,7 @@ Returns:
 
 #### Observations
 
-[TODO]
+_[TODO]_
 
 #### Questions:
 
@@ -276,11 +323,11 @@ Returns:
 
 #### Execution Path
 
-[TODO]
+_[TODO]_
 
-## Sending Messages (WIP)
+## Sending Messages
 
-### Getting a pre-key
+### Getting a Pre-key
 
 ```
 GET /v1/keys/{number}/{device_id}?relay={relay}
@@ -324,11 +371,11 @@ Returns:
 
 Likely of scope for this analysis, but for the curious (like me, Austin!) the execution flow for retrieving pre-keys (assuming no "federated client manager" -- what is that?) is as follows:
 
-* API endpoint is triggered with call to `KeysControllerV1#getDeviceKey` (KeysControllerV1 [line 81](https://github.com/WhisperSystems/TextSecure-Server/blob/804d4320d757b8c57ffb1beb1f34328d24af4d0c/src/main/java/org/whispersystems/textsecuregcm/controllers/KeysControllerV1.java#L81))
+* API endpoint is triggered with call to `KeysControllerV1#getDeviceKey` (KeysControllerV1 [line 81](https://github.com/WhisperSystems/TextSecure-Server/blob/48888be408c9fe5932051fa94a457ec61c7b13f9/src/main/java/org/whispersystems/textsecuregcm/controllers/KeysControllerV1.java#L81))
 * registerd pre-keys for Bob are retrieved with call to `KeysController#getLocalKeys` (KeysControllerV1 line 96). this method does a LOT of stuff, including:
-  * __Bob's phone number is used to retrieve his Account record from the DB__ with a call to `AccountsManager#get` (KeysController [line 74](https://github.com/WhisperSystems/TextSecure-Server/blob/804d4320d757b8c57ffb1beb1f34328d24af4d0c/src/main/java/org/whispersystems/textsecuregcm/controllers/KeysController.java#L74))
+  * __Bob's phone number is used to retrieve his Account record from the DB__ with a call to `AccountsManager#get` (KeysController [line 74](https://github.com/WhisperSystems/TextSecure-Server/blob/48888be408c9fe5932051fa94a457ec61c7b13f9/src/main/java/org/whispersystems/textsecuregcm/controllers/KeysController.java#L74))
     * Bob's `Account` record has fields for `devices` (a `HashSet<Device>`), `identityKey` (a `String`), and `authenticatedDevice` (a `Device`)
-    * The `Device` object has a TON of fields, including `gcmId`, `apnId`, `regisrationId`, etc... Ie: all the identifying information necessary to identify Bob's physical device and contact it through service providers is stored in this `Device` object (see [textsecuregcm.storage.Device](https://github.com/WhisperSystems/TextSecure-Server/blob/804d4320d757b8c57ffb1beb1f34328d24af4d0c/src/main/java/org/whispersystems/textsecuregcm/storage/Device.java) for more details)
+    * The `Device` object has a TON of fields, including `gcmId`, `apnId`, `regisrationId`, etc... Ie: all the identifying information necessary to identify Bob's physical device and contact it through service providers is stored in this `Device` object (see [textsecuregcm.storage.Device](https://github.com/WhisperSystems/TextSecure-Server/blob/48888be408c9fe5932051fa94a457ec61c7b13f9/src/main/java/org/whispersystems/textsecuregcm/storage/Device.java) for more details)
   * Bob's registered prekeys are retrieved with a call to `Keys#get` using either his phone number (if all devices requested in API call) or his phone number and device id (if a device specified in API call) -- (KeysController line 82 or 95 depending if all devices or specific device requested, respectively)
     * both calls return an `Optional<List<KeyRecord>>`
     * `KeyRecord` is an object with String and long fields for `id`, `number`, `deviceId`, `keyId` and `publicKey` (a superset of the fields that will be returned by the ultimate HTTP response)
@@ -338,7 +385,7 @@ Likely of scope for this analysis, but for the curious (like me, Austin!) the ex
   * a prekey is represented as a `PreKeyV1` object with `deviceId`, `keyId`, `publicKey`, `identityKey`, and `registrationId` fields (see storage.PreKeyV1)
 
 
-### Sending/Routing A Message (WIP)
+### Routing A Message
 
 ```
 PUT /v1/messages/{destination_number}
@@ -421,15 +468,9 @@ Returns 200 if OK, various error messages if not.
     * -->> I SMELL A RABBIT HOLE!!! Clearly the message transport layer is complicated and fascinating! We can dig back in further if we choose to implement the protocol, but for now, I (AG) hereby declare it more or less out of scope for the purposes of this analysis!
 
 
+### Negotiating New Keys
 
-
-#### Execution Path
-
-[TODO]
-
-### Double Ratchet (WIP)
-
-Full analysis of the Double Ratchet algorithm and how to implement it is out of scope for the time being, since we first need to figure out *whether* to implement the Signal protocol before figuring out *how*.
+The "double ratchet" algorithm through which Alice and Bob negotiate encryption keys for their series of messages is the (by now famous) heart of the Signal protocol. Full analysis of the Double Ratchet algorithm and how to implement it is out of scope for the time being, since we first need to figure out *whether* to implement the Signal protocol before figuring out *how*.
 
 That said, the basic idea is that once Alice has retrieved an original prekey for Bob, she may negotiate a shared secret used to start an encrypted "session" with him. Inside this session, every message is encrypted with a previously agreed-upon key and advertises the next key that should be used. Thus, if Alice starts with a prekey for Bob, she can start a session and encrypt a message to Bob (Message1) with Key1, advertising Key2. Bob then uses Key1 to decrypt  Message1, uses Key2 to encrypt a response to Alice (Message2), and advertises Key3 for use in the next round. Alice uses Key2 to decrypt Message2, Key3 to encrypt Message3, and advertises Key4. Etc... It's actually a bit more complex than that, but that's the gist.
 
@@ -437,7 +478,7 @@ For our purposes (analyzing the attack surface on the server) it's enough to not
 
 It is the *fact* that they are talking to each other (and how often, how much, etc...) that we are concerned with here. Given that the US Government literally [kills people based on metadata](http://www.nybooks.com/daily/2014/05/10/we-kill-people-based-metadata/), we consider this concern to be justified.
 
-# Random Questions
+## Random Questions
 
 * How do phones actually get IP addresses? How constant/traceable are they? What does an Access Point Name have to do with it? And how does an APN work anyway?
 * How does Google Cloud Messenger work? What medatada does it (not?) retain and share about users? Why does Signal trust GCM?
@@ -489,5 +530,4 @@ It is the *fact* that they are talking to each other (and how often, how much, e
 ## General Crypto Resources
 
 * [Dan Boneh's Coursera Crypto Course](https://www.coursera.org/learn/crypto/)
-* [Noise Protocol Framework](http://noiseprotocol.org/noise.html)
-  (^-- made by Trevor Perrin, who designed Signal's double-ratchet algorithm)
+* [Noise Protocol Framework](http://noiseprotocol.org/noise.html) (<-- made by Trevor Perrin, who designed Signal's double-ratchet algorithm)
