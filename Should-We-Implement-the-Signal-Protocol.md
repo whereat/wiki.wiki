@@ -1,7 +1,7 @@
 # Table of Contents
 
 * [Motivation]('#motivation')
-* [Findings]('#findings')
+* [Findings](#findings)
 
 
 # Motivation
